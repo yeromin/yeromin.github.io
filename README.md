@@ -2,7 +2,9 @@
 
 The GitHub Pages homepage links to the [Warsaw sunset tracker](https://yeromin.github.io/warsaw-sunset/) and the [Mikrowyprawy z Warszawy trip guide](https://yeromin.github.io/mikrowyprawy/).
 
-The trip guide is a static index of places and posts from [@mikrowyprawy_z_warszawy](https://www.instagram.com/mikrowyprawy_z_warszawy/). Edit `mikrowyprawy/data/catalog.json` to maintain place descriptions, access checks, Google Maps links, and post associations. Place IDs are stable. Suggested ages describe likely interest. Verified access reflects the linked source and check date.
+The trip guide is a static index of places and posts from [@mikrowyprawy_z_warszawy](https://www.instagram.com/mikrowyprawy_z_warszawy/) and [@amazingpolandtrip](https://www.instagram.com/amazingpolandtrip/). The Amazing Poland Trip filter includes every place linked to that profile, including entries where visitor access still needs checking. Edit `mikrowyprawy/data/catalog.json` to maintain place descriptions, access checks, Google Maps links, and post associations. Place IDs are stable. Suggested ages describe likely interest. Verified access reflects the linked source and check date.
+
+Post IDs are stable across both sources. The catalog records the Amazing Poland Trip handle on its posts and flags any itinerary whose remaining stops still need identification. Older source entries use the original profile.
 
 English and Ukrainian are available in the homepage, trip guide, and post index. The language choice is saved in the visitor's browser. Update interface strings in `assets/i18n.js` and Ukrainian catalog labels in `mikrowyprawy/catalog.js`. The `mikrowyprawy/data/catalog.uk.json` file maps original English descriptions and access notes to Ukrainian. Keep official place names and source links in `catalog.json`.
 

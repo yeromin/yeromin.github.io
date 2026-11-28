@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" data-i18n-content="tripMeta" content="Find day trips from Warsaw by visitor access, activity, age, and distance. Based on the Mikrowyprawy z Warszawy Instagram archive.">
+  <meta name="description" data-i18n-content="tripMeta" content="Find trips from Warsaw by visitor access, activity, age, and distance. Includes recommendations from Mikrowyprawy z Warszawy and Amazing Poland Trip.">
   <meta name="theme-color" content="#ffffff">
   <title>Mikrowyprawy z Warszawy · yeromin</title>
   <link rel="icon" href="../assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="../assets/site.css?v=11">
-  <script type="module" src="./trips.js?v=12"></script>
+  <script type="module" src="./trips.js?v=13"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -30,7 +30,7 @@
   <main id="main" class="shell trip-main">
     <h1 class="sr-only" data-i18n="trips">Trips</h1>
     <div class="trip-intro">
-      <p><span data-i18n="tripIntro">A day-trip guide inspired by</span> <a href="https://www.instagram.com/mikrowyprawy_z_warszawy/" target="_blank" rel="noopener">@mikrowyprawy_z_warszawy</a>.</p>
+      <p><span data-i18n="tripIntro">A day-trip guide inspired by</span> <a href="https://www.instagram.com/mikrowyprawy_z_warszawy/" target="_blank" rel="noopener">@mikrowyprawy_z_warszawy</a> <span data-i18n="and">and</span> <a href="https://www.instagram.com/amazingpolandtrip/" target="_blank" rel="noopener">@amazingpolandtrip</a>.</p>
       <a class="archive-link" href="posts/"><span data-i18n="browsePosts">Browse the Instagram post index</span><span aria-hidden="true">→</span></a>
     </div>
 
@@ -41,6 +41,7 @@
             <div class="view-toggle" role="group" aria-label="Places to show" data-i18n-aria-label="placesToShow">
               <button type="button" data-scope="verified" aria-pressed="true" data-i18n="verified">Verified access</button>
               <button type="button" data-scope="all" aria-pressed="false" data-i18n="allPlaces">All places</button>
+              <button type="button" data-scope="amazingpolandtrip" aria-pressed="false">Amazing Poland Trip</button>
             </div>
             <label class="country-filter">
               <input type="checkbox" name="poland" form="filters">
