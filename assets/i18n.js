@@ -13,7 +13,7 @@ const messages = {
   tripProject: ["Find places to visit by activity, age, and distance.", "Шукайте цікаві місця за видом занять, віком і відстанню."],
   sunsetProjectTitle: ["Warsaw sunset tracker", "Схід і захід сонця у Варшаві"],
   sunsetProject: ["Live countdowns to dawn and sunset.", "Зворотний відлік до світанку й заходу сонця."],
-  tripMeta: ["Find day trips from Warsaw by visitor access, activity, age, and distance. Based on the Mikrowyprawy z Warszawy Instagram archive.", "Ідеї для одноденних поїздок із Варшави з фільтрами за доступністю, видом занять, віком і відстанню. На основі архіву Instagram Mikrowyprawy z Warszawy."],
+  tripMeta: ["Find trips from Warsaw by visitor access, activity, age, and distance. Includes recommendations from Mikrowyprawy z Warszawy and Amazing Poland Trip.", "Ідеї для поїздок із Варшави з фільтрами за доступністю, видом занять, віком і відстанню. Рекомендації від Mikrowyprawy z Warszawy та Amazing Poland Trip."],
   tripIntro: ["A day-trip guide inspired by", "Ідеї для одноденних поїздок від"],
   browsePosts: ["Browse the Instagram post index", "Переглянути архів дописів в Instagram"],
   findTrip: ["Find a trip", "Знайти місце для поїздки"],

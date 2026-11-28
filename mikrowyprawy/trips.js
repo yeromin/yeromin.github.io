@@ -1,6 +1,6 @@
-import { formatCount, formatDate, formatNumber, language, t, wireLanguageSwitch } from "../assets/i18n.js?v=6";
-import { ageLabel, catalogCopy, catalogLabel, externalLink, loadCatalog, loadCatalogTranslation, normalize } from "./catalog.js?v=6";
-import { cityNameForDisplay, countryLabel, findCities } from "./cities.js?v=6";
+import { formatCount, formatDate, formatNumber, language, t, wireLanguageSwitch } from "../assets/i18n.js?v=7";
+import { ageLabel, catalogCopy, catalogLabel, externalLink, loadCatalog, loadCatalogTranslation, normalize } from "./catalog.js?v=7";
+import { cityNameForDisplay, countryLabel, findCities } from "./cities.js?v=7";
 import { createBatchRenderer } from "./batch-list.js";
 
 const defaultStart = { name: "Warsaw centre", pin: [52.2297, 21.0122] };
@@ -157,7 +157,7 @@ function filterResults({ q, activity, setting, age, within, pin, status, poland 
   const maxDistance = within === "" ? Infinity : Number(within);
   const order = $("#sort-order").value;
   const matches = places.filter(place =>
-    (scope === "all" || verifiedStatuses.has(place.status))
+    (scope === "verified" ? verifiedStatuses.has(place.status) : scope === "all" || place.sources.has(scope))
     && (!poland || place.country === "PL")
     && (!status || place.status === status)
     && (!activity || place.activity === activity)
@@ -170,7 +170,7 @@ function filterResults({ q, activity, setting, age, within, pin, status, poland 
 
   return matches.sort((a, b) => {
     if (order === "near" && a.distance !== b.distance) return a.distance - b.distance;
-    if (order === "recent" && a.posts[0] !== b.posts[0]) return a.posts[0] - b.posts[0];
+    if (order === "recent" && a.latestPostIndex !== b.latestPostIndex) return a.latestPostIndex - b.latestPostIndex;
     return collator.compare(a.name, b.name);
   });
 }
@@ -206,7 +206,7 @@ function createCard(place) {
   const distance = card.querySelector(".place-distance");
   distance.textContent = formatDistance(place);
   if (place.geo?.precision === "area") distance.title = t("areaEstimate") + " · " + place.geo.name;
-  card.querySelector(".place-context").textContent = catalogLabel(place.activity) + " · " + catalogLabel(place.area);
+  card.querySelector(".place-context").textContent = catalogLabel(place.activity) + " · " + (place.locality ?? catalogLabel(place.area));
   card.querySelector("h3").textContent = titleFor(place);
   card.querySelector(".place-description").textContent = catalogCopy(place.description);
   if (place.status !== "Open to visitors") {
@@ -257,7 +257,7 @@ function showDetails(place) {
     detailRow(t("ages"), ageLabel(place)),
     detailRow(t("activity"), catalogLabel(place.activity)),
     detailRow(t("setting"), catalogLabel(place.setting)),
-    detailRow(t("area"), catalogLabel(place.area)),
+    detailRow(t("area"), place.locality ?? catalogLabel(place.area)),
     detailRow(t("country"), place.country ? countryLabel(place.country) : t("unavailable")),
     detailRow(t("distanceFrom", startLabel()), formatDistance(place) || t("unavailable")),
   );
@@ -310,8 +310,10 @@ function showDetails(place) {
   const postLinks = document.createElement("ul");
   postLinks.className = "detail-posts";
   for (const number of place.posts) {
+    const post = postsByNumber.get(number);
+    const sourceLabel = post.source ? ` · @${post.source}` : "";
     const li = document.createElement("li");
-    li.append(externalLink(t("postNumber", number) + " ↗", postsByNumber.get(number).url));
+    li.append(externalLink(t("postNumber", number) + sourceLabel + " ↗", post.url));
     postLinks.append(li);
   }
   sourcePosts.append(postsHeading, postLinks);
@@ -467,7 +469,7 @@ async function renderLanguage() {
   setupOptions();
   for (const place of places) {
     place.keywords = normalize([
-      place.name, place.area, place.activity, place.description, place.geo?.name,
+      place.name, place.locality, place.area, place.activity, place.description, place.geo?.name,
       catalogLabel(place.area), catalogLabel(place.activity), catalogCopy(place.description),
     ].join(" "));
   }
@@ -479,17 +481,20 @@ async function init() {
     .then(response => response.ok ? response.json() : {})
     .catch(() => ({}));
   const [catalog, pinResponse, photos] = await Promise.all([
-    loadCatalog(), fetch(new URL("./data/place-pins.json?v=5", import.meta.url)), photosRequest,
+    loadCatalog(), fetch(new URL("./data/place-pins.json?v=6", import.meta.url)), photosRequest,
   ]);
   if (!pinResponse.ok) throw new Error("Unable to load place pins");
   const pins = await pinResponse.json();
   checkedOn = catalog.checkedOn;
   postsByNumber = new Map(catalog.posts.map(post => [post.number, post]));
+  const postOrder = new Map(catalog.posts.map((post, index) => [post.number, index]));
   places = catalog.places.map(place => {
     const geo = pins[place.id];
     return {
       ...place,
       geo,
+      latestPostIndex: postOrder.get(place.posts[0]) ?? Infinity,
+      sources: new Set(place.posts.map(number => postsByNumber.get(number)?.source).filter(Boolean)),
       photo: photos[place.id],
       pin: geo?.coordinates ?? place.pin,
       mapTarget: geo?.precision === "place" ? mapsPin(geo.coordinates) : place.map,
