@@ -39,6 +39,8 @@ The published guide currently reads versioned JSON on GitHub Pages. The mileston
 
 ### 1. Improve the existing guide
 
+Implementation and test results are tracked in [PR #15](https://github.com/yeromin/yeromin.github.io/pull/15).
+
 - [ ] Fix Park Gródek in Jaworzno (`APT-AEBB710487`), its country and region. An invalid country in a future import must be reported during validation, and an individual record must still open in the browser. Reconcile the catalog changes in [PR #13](https://github.com/yeromin/yeromin.github.io/pull/13) against both existing Instagram sources.
 - [ ] Add Polish across the homepage, places, post index, filters, details, access notes and catalog descriptions. Preserve English, Ukrainian, stable place IDs and the visitor’s saved language.
 - [ ] Redesign the mobile experience around finding a day trip. Put the reason to visit, access status and directions in reach. Label straight-line distance explicitly and show journey time and time on site separately when sourced. Use licensed local typefaces with Polish and Ukrainian glyphs.

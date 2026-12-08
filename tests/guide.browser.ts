@@ -16,7 +16,7 @@ test("homepage, guide, and posts share a saved language and load their local fon
   const firstPhoto = page.locator(".place-photo").first();
   await firstPhoto.scrollIntoViewIfNeeded();
   await expect.poll(() => firstPhoto.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
-  await page.getByRole("link", { name: "Przejdź do archiwum postów na Instagramie" }).click();
+  await page.locator(".trip-hero").getByRole("link", { name: "Archiwum postów" }).click();
   await expect(page).toHaveURL(/\/mikrowyprawy\/posts\/$/);
   await expect(page.getByRole("heading", { name: "Archiwum postów na Instagramie" })).toBeVisible();
   await page.getByRole("searchbox", { name: "Szukaj postów" }).fill("801");
@@ -45,6 +45,8 @@ test("Park Gródek can be found with combined filters and opened with a route an
   await page.getByLabel("Language").selectOption("pl");
   await expect(page.locator("#result-count")).toHaveText(/miejsc/u);
   await page.getByRole("button", { name: "Amazing Poland Trip" }).click();
+  const moreFilters = page.locator("#more-filters");
+  if ((await moreFilters.getAttribute("open")) === null) await moreFilters.locator("summary").click();
   await page.getByRole("checkbox", { name: "Tylko Polska" }).check();
   await page.getByRole("searchbox", { name: "Szukaj" }).fill("park grodek");
   await page.getByLabel("Aktywność").selectOption("Park & playground");
@@ -90,4 +92,44 @@ test("an invalid imported region does not crash details, and a custom starting p
   await page.getByRole("searchbox", { name: "Search" }).fill("Park Grodek");
   await page.getByRole("button", { name: "Details" }).click();
   await expect(page.getByRole("dialog").locator("dt").filter({ hasText: /^Country$/u }).locator("+ dd")).toHaveText("Unavailable");
+});
+
+
+test("narrow viewport keeps results in view and synchronizes quick and manual filters", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/mikrowyprawy/");
+  const count = page.locator("#result-count");
+  await expect(count).toHaveText(/places/u);
+  const initialCount = await count.textContent();
+  const search = page.getByRole("searchbox", { name: "Search" });
+  await expect(search).toBeInViewport();
+  await expect(page.locator(".place-card h3").first()).toBeInViewport();
+  await expect(page.getByLabel("Suggested age")).toBeHidden();
+  const outdoors = page.getByRole("button", { name: "Outdoors" });
+  const indoors = page.getByRole("button", { name: "Indoors" });
+  const radius = page.getByRole("button", { name: "Within 100 km" });
+  await outdoors.click();
+  await radius.click();
+  await expect(outdoors).toHaveAttribute("aria-pressed", "true");
+  await expect(radius).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#active-filters")).toHaveText("2 active");
+  await expect(count).not.toHaveText(initialCount ?? "");
+  await indoors.click();
+  await expect(outdoors).toHaveAttribute("aria-pressed", "false");
+  await expect(indoors).toHaveAttribute("aria-pressed", "true");
+  await page.locator("#more-filters summary").click();
+  await expect(page.getByLabel("Setting")).toHaveValue("Indoor");
+  const distance = page.getByRole("combobox", { name: "Distance", exact: true });
+  await expect(distance).toHaveValue("100");
+  await distance.selectOption("15");
+  await expect(radius).toHaveAttribute("aria-pressed", "false");
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(page.locator("#active-filters")).toBeEmpty();
+  await expect(indoors).toHaveAttribute("aria-pressed", "false");
+  await expect(count).toHaveText(initialCount ?? "");
+  await expect(search).toBeFocused();
+  await expect(page.locator("#result-note")).not.toContainText("Access checked");
+  await search.fill("Pokazowa Zagroda Żubrów");
+  await page.getByRole("button", { name: "Details" }).click();
+  await expect(page.getByRole("dialog").getByText("Checked 17 Nov 2026")).toBeVisible();
 });

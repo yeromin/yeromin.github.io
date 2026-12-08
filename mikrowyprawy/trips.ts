@@ -62,12 +62,18 @@ const startDialog = requiredElement("#start-dialog", HTMLDialogElement);
 const startForm = requiredElement("#custom-start", HTMLFormElement);
 const scopes = [...document.querySelectorAll<HTMLButtonElement>("[data-scope]")];
 const sortOrder = requiredElement("#sort-order", HTMLSelectElement);
+const moreFilters = requiredElement("#more-filters", HTMLDetailsElement);
+const presets = [...filterForm.querySelectorAll<HTMLButtonElement>("[data-filter][data-value]")].map(button => ({
+  button,
+  select: button.dataset.filter === "setting" ? fields.setting : fields.within,
+  value: button.dataset.value ?? "",
+}));
 
 let start = readStart();
 let scope: Scope = "verified";
 let places: Place[] = [];
 let postsByNumber = new Map<number, CatalogPost>();
-let checkedOn: string | undefined;
+let loaded = false;
 let loadFailed = false;
 
 function readStart(): Start {
@@ -197,13 +203,18 @@ function renderResults() {
   const matches = filterPlaces(places, scope, filters, sortOrder.value);
   const count = matches.length;
   $("#result-count").textContent = formatCount(count, "placeCount");
-  const notes = scope === "verified" && checkedOn ? [t("accessChecked", formatDate(checkedOn))] : [];
+  const notes = [];
   const missingPins = matches.filter(place => !place.pin).length;
-  notes.push(t("areaEstimateNote"));
+  if (matches.some(place => place.geo?.precision === "area")) notes.push(t("areaEstimateNote"));
   if (missingPins) notes.push(t("missingPins", formatNumber(missingPins)));
   $("#result-note").textContent = notes.join(" ");
   $("#empty-places").hidden = count !== 0;
-  $("#clear-filters").hidden = ![...filters.values()].some(Boolean);
+  const active = [...filters.values()].filter(value => typeof value === "string" && value.trim()).length;
+  $("#active-filters").textContent = active ? formatCount(active, "activeFilters") : "";
+  $("#clear-filters").hidden = active === 0;
+  for (const { button, select, value } of presets) {
+    button.setAttribute("aria-pressed", String(select.value === value));
+  }
   renderCards(matches);
 }
 
@@ -262,21 +273,21 @@ function showDetails(place: Place) {
   sources.className = "detail-links";
   const mapLabel = place.mapTarget === place.map && !place.map.includes("?cid=") ? t("mapsSearch") : "Google Maps";
   sources.append(
-    externalLink(t("planRoute") + " ↗", directionsUrl(start.pin, place), "button button-primary"),
-    externalLink(mapLabel + " ↗", place.mapTarget),
+    externalLink(t("planRoute"), directionsUrl(start.pin, place), "button button-primary"),
+    externalLink(mapLabel, place.mapTarget),
   );
   if (place.geo) {
     if (place.geo.precision === "area" && place.pin) {
-      sources.append(externalLink(t("viewAreaPin") + " ↗", mapsPin(place.pin)));
+      sources.append(externalLink(t("viewAreaPin"), mapsPin(place.pin)));
     } else if (place.mapTarget !== place.map) {
-      sources.append(externalLink(t("searchByName") + " ↗", place.map));
+      sources.append(externalLink(t("searchByName"), place.map));
     }
-    sources.append(externalLink(place.geo.source + " ↗", place.geo.url));
+    sources.append(externalLink(place.geo.source, place.geo.url));
   }
   if (place.evidence && place.checked) {
     const checked = document.createElement("p");
     checked.textContent = t("checked", formatDate(place.checked));
-    sources.append(externalLink(t("visitSource") + " ↗", place.evidence), checked);
+    sources.append(externalLink(t("visitSource"), place.evidence), checked);
   }
   body.append(sources);
 
@@ -291,7 +302,7 @@ function showDetails(place: Place) {
     if (!post) continue;
     const sourceLabel = post.source ? ` · @${post.source}` : "";
     const li = document.createElement("li");
-    li.append(externalLink(t("postNumber", number) + sourceLabel + " ↗", post.url));
+    li.append(externalLink(t("postNumber", number) + sourceLabel, post.url));
     postLinks.append(li);
   }
   sourcePosts.append(postsHeading, postLinks);
@@ -436,7 +447,7 @@ function mapsPin(pin: Pin) {
 
 async function renderLanguage() {
   $("#start-name").textContent = startLabel();
-  if (!checkedOn) {
+  if (!loaded) {
     $("#result-count").textContent = t(loadFailed ? "placeLoadError" : "loadingPlaces");
     $("#result-note").textContent = loadFailed ? t("refresh") : "";
     return;
@@ -460,7 +471,7 @@ async function init() {
     fetchData<Record<string, PlaceGeo>>("place-pins.json"),
     fetchData<Partial<Record<string, PlacePhoto>>>("place-photos.json").catch(() => ({} as Partial<Record<string, PlacePhoto>>)),
   ]);
-  checkedOn = catalog.checkedOn;
+  loaded = true;
   postsByNumber = new Map(catalog.posts.map(post => [post.number, post]));
   const postOrder = new Map(catalog.posts.map((post, index) => [post.number, index]));
   places = catalog.places.map(place => {
@@ -487,7 +498,12 @@ async function init() {
   });
   filterForm.addEventListener("submit", event => event.preventDefault());
   filterForm.addEventListener("input", renderResults);
-  requiredElement("[name=poland]", HTMLInputElement).addEventListener("input", renderResults);
+  for (const { button, select, value } of presets) {
+    button.addEventListener("click", () => {
+      select.value = select.value === value ? "" : value;
+      renderResults();
+    });
+  }
   sortOrder.addEventListener("change", renderResults);
   $("#clear-filters").addEventListener("click", () => {
     filterForm.reset();
@@ -497,10 +513,11 @@ async function init() {
   wireStartingPoint();
 }
 
+moreFilters.open = !window.matchMedia("(max-width: 620px)").matches;
 wireLanguageSwitch(renderLanguage);
 init().catch(error => {
   loadFailed = true;
-  checkedOn = undefined;
+  loaded = false;
   renderLanguage();
   console.error(error);
 });

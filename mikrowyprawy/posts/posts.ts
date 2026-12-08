@@ -49,7 +49,7 @@ function createItem(post: CatalogPost) {
     note.textContent = postNote(post.note);
   }
   info.append(index, note);
-  li.append(info, externalLink("Instagram ↗", post.url, "map-link"));
+  li.append(info, externalLink("Instagram", post.url, "map-link"));
   return li;
 }
 
