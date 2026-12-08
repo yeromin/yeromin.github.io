@@ -4,6 +4,7 @@ import { countryName } from "../mikrowyprawy/cities.ts";
 import catalog from "../mikrowyprawy/data/catalog.json";
 import polishLabels from "../mikrowyprawy/data/labels.pl.json";
 import polishCopy from "../mikrowyprawy/data/catalog.pl.json";
+import ukrainianCopy from "../mikrowyprawy/data/catalog.uk.json";
 import pins from "../mikrowyprawy/data/place-pins.json";
 import photos from "../mikrowyprawy/data/place-photos.json";
 import { directionsUrl, distanceBetween, validPin } from "../mikrowyprawy/model.ts";
@@ -50,6 +51,19 @@ describe("catalog integrity", () => {
     for (const [id, photo] of Object.entries(photos)) {
       expect(placesById.has(id), id).toBe(true);
       expect(existsSync(`mikrowyprawy/images/places/${photo.file}`), id).toBe(true);
+    }
+  });
+
+  it("keeps the verified museum details linked to post 799", () => {
+    const translations: Record<string, string> = ukrainianCopy;
+    for (const id of ["MZ-45036B9560", "MZ-3D6ADF7A2F"] as const) {
+      const place = placesById.get(id);
+      expect(place).toMatchObject({
+        posts: expect.arrayContaining([799]), setting: "Mixed", status: "Open to visitors",
+        evidence: expect.stringMatching(/^https:\/\//), checked: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/),
+      });
+      expect(translations[place?.access ?? ""]).toBeTruthy();
+      expect(pins[id].precision).toBe("place");
     }
   });
 });
