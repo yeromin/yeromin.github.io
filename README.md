@@ -24,9 +24,11 @@ Serve the repository root with `python3 -m http.server 8000` for local preview. 
 
 ## Trip guide roadmap
 
-The published guide currently reads versioned JSON on GitHub Pages. The milestones below apply to the trip guide and its shared homepage code. A checkbox means the change has shipped.
+The published guide currently reads versioned JSON on GitHub Pages. The milestones below apply to the trip guide and its shared homepage code. A checked box means the change has shipped.
 
 ### 1. Improve the existing guide
+
+Implementation and test results are tracked in [PR #15](https://github.com/yeromin/yeromin.github.io/pull/15).
 
 - [ ] Fix Park Gródek in Jaworzno (`APT-AEBB710487`), its country and region. An invalid country in a future import must be reported during validation, and an individual record must still open in the browser. Reconcile the catalog changes in [PR #13](https://github.com/yeromin/yeromin.github.io/pull/13) against both existing Instagram sources.
 - [ ] Add Polish across the homepage, places, post index, filters, details, access notes and catalog descriptions. Preserve English, Ukrainian, stable place IDs and the visitor’s saved language.
