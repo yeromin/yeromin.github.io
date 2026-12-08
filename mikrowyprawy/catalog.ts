@@ -76,7 +76,7 @@ const copies: Partial<Record<TranslationLanguage, Copy>> = {};
 const copyRequests: Partial<Record<TranslationLanguage, Promise<Copy>>> = {};
 
 export async function fetchData<T>(path: string): Promise<T> {
-  const response = await fetch(`/mikrowyprawy/data/${path}`);
+  const response = await fetch(`/mikrowyprawy/data/${path}`, { cache: "no-cache" });
   if (!response.ok) throw new Error(`Unable to load ${path}`);
   return response.json();
 }
