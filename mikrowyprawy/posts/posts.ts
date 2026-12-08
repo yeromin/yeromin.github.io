@@ -1,21 +1,33 @@
-import { formatCount, language, t, wireLanguageSwitch } from "../../assets/i18n.js?v=7";
-import { catalogCopy, externalLink, loadCatalog, loadCatalogTranslation, normalize } from "../catalog.js?v=7";
-import { createBatchRenderer } from "../batch-list.js";
+import { formatCount, language, t, wireLanguageSwitch } from "../../assets/i18n.ts";
+import { catalogCopy, externalLink, loadCatalog, loadCatalogTranslation, normalize } from "../catalog.ts";
+import { createBatchRenderer } from "../batch-list.ts";
 
-const form = document.querySelector("#post-search");
-const count = document.querySelector("#post-count");
-const renderPosts = createBatchRenderer(document.querySelector("#post-list"), 30, createItem);
+import { requiredElement } from "../../assets/dom.ts";
+import type { CatalogPlace, CatalogPost } from "../model.ts";
 
-let posts = [];
-let placesById = new Map();
+const form = requiredElement("#post-search", HTMLFormElement);
+const queryInput = requiredElement("[name=q]", HTMLInputElement, form);
+const count = requiredElement("#post-count", HTMLElement);
+const renderPosts = createBatchRenderer(requiredElement("#post-list", HTMLElement), 30, createItem);
+
+type SearchablePost = CatalogPost & { search: string };
+
+let posts: SearchablePost[] = [];
+let placesById = new Map<string, CatalogPlace>();
 let loadFailed = false;
 
-function postNote(text) {
+function postNote(text: string) {
   if (language === "en") return text;
-  return catalogCopy(text).replace(/ \+(\d+) more$/u, (_, extra) => ` · ще ${formatCount(Number(extra), "placeCount")}`);
+  const more = text.match(/ \+(\d+) more$/u);
+  if (!more) return catalogCopy(text);
+  const title = text.slice(0, -more[0].length);
+  const quantity = formatCount(Number(more[1]), "placeCount");
+  const extra = language === "uk" ? `ще ${quantity}` : `jeszcze ${quantity}`;
+  if (language === "uk") return catalogCopy(text).replace(/ \+\d+ more$/u, ` · ${extra}`);
+  return `${title} · ${extra}`;
 }
 
-function createItem(post) {
+function createItem(post: CatalogPost) {
   const li = document.createElement("li");
   const info = document.createElement("div");
   const index = document.createElement("p");
@@ -27,7 +39,7 @@ function createItem(post) {
   const coverage = mapped === 0 ? t("noMappedPlaces") : formatCount(mapped, "mappedPlaces");
   index.textContent = [number, coverage, post.source && `@${post.source}`].filter(Boolean).join(" · ");
   if (post.source && mapped) {
-    const places = post.places.map(id => placesById.get(id));
+    const places = post.places.map(id => placesById.get(id)).filter((place): place is CatalogPlace => !!place);
     for (const [position, place] of places.entries()) {
       if (position) note.append(", ");
       note.append(externalLink(place.name, place.map));
@@ -37,12 +49,12 @@ function createItem(post) {
     note.textContent = postNote(post.note);
   }
   info.append(index, note);
-  li.append(info, externalLink("Instagram ↗", post.url, "map-link"));
+  li.append(info, externalLink("Instagram", post.url, "map-link"));
   return li;
 }
 
 function render() {
-  const query = normalize(form.elements.q.value).replace(/^[#@]\s*/u, "");
+  const query = normalize(queryInput.value).replace(/^[#@]\s*/u, "");
   const matches = posts.filter(post => post.search.includes(query) || String(post.number) === query);
   count.textContent = matches.length === 0 ? t("noPosts") : formatCount(matches.length, "postCount");
   renderPosts(matches);
@@ -65,7 +77,7 @@ async function renderLanguage() {
 
 async function init() {
   const catalog = await loadCatalog();
-  posts = catalog.posts;
+  posts = catalog.posts.map(post => ({ ...post, search: "" }));
   placesById = new Map(catalog.places.map(place => [place.id, place]));
   await renderLanguage();
   form.addEventListener("submit", event => event.preventDefault());

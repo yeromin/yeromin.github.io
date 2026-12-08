@@ -236,7 +236,7 @@
   "MZ-3C6EC9BF3E": {"coordinates":[52.2298271,21.0117315],"precision":"area","name":"Warszawa","source":"Geoportal","url":"https://prng.geoportal.gov.pl/"},
   "MZ-3CB5C6E5E9": {"coordinates":[52.139668,21.0514823],"precision":"place","name":"Na Uboczu 4","source":"OpenStreetMap","url":"https://www.openstreetmap.org/way/96273131"},
   "MZ-3D5189A856": {"coordinates":[52.2298271,21.0117315],"precision":"area","name":"Warszawa","source":"Geoportal","url":"https://prng.geoportal.gov.pl/"},
-  "MZ-3D6ADF7A2F": {"coordinates":[53.5836434,20.2849064],"precision":"area","name":"Olsztynek","source":"Geoportal","url":"https://prng.geoportal.gov.pl/"},
+  "MZ-3D6ADF7A2F": {"coordinates":[53.5905154,20.2884866],"precision":"place","name":"Leśna 23, Olsztynek","source":"Muzeum Budownictwa Ludowego","url":"https://muzeumolsztynek.pl/zaplanuj-wizyte/godziny-otwarcia/"},
   "MZ-3DA41A7114": {"coordinates":[52.2298271,21.0117315],"precision":"area","name":"Warszawa","source":"Geoportal","url":"https://prng.geoportal.gov.pl/"},
   "MZ-3DA8EDB5BC": {"coordinates":[52.2698691,21.0794266],"precision":"place","name":"Bukowiecka 92","source":"OpenStreetMap","url":"https://www.openstreetmap.org/node/13982809164"},
   "MZ-3DC0ABF47D": {"coordinates":[52.239455,21.020691],"precision":"place","name":"Kampus Główny Uniwersytetu Warszawskiego","source":"Mikrowyprawy z Warszawy","url":"https://mikrowyprawyzwarszawy.pl/kampus-uniwersytetu-warszawskiego/"},
@@ -1235,5 +1235,85 @@
   "APT-FE80FA9462": {"coordinates":[50.77111,16.27402],"precision":"area","name":"Wałbrzych","source":"Geoportal","url":"https://prng.geoportal.gov.pl/"},
   "APT-FF0E30C5CD": {"coordinates":[50.82702,15.52213],"precision":"area","name":"Szklarska Poręba","source":"Geoportal","url":"https://prng.geoportal.gov.pl/"},
   "APT-FF5B92B6AC": {"coordinates":[49.29694,19.95],"precision":"area","name":"Zakopane","source":"Geoportal","url":"https://prng.geoportal.gov.pl/"},
-  "APT-FF6B82A10E": {"coordinates":[51.53802,14.73777],"precision":"area","name":"Łęknica","source":"Geoportal","url":"https://prng.geoportal.gov.pl/"}
+  "APT-FF6B82A10E": {"coordinates":[51.53802,14.73777],"precision":"area","name":"Łęknica","source":"Geoportal","url":"https://prng.geoportal.gov.pl/"},
+  "MZ-0455574DEC": {
+    "coordinates": [
+      53.7091685,
+      19.9438107
+    ],
+    "precision": "place",
+    "name": "Turystyczna 15, Ostróda",
+    "source": "Lake Hill Mazury",
+    "url": "https://www.lakehillmazury.pl/en/contact"
+  },
+  "MZ-087B3662F8": {
+    "coordinates": [
+      53.7424684,
+      19.5493738
+    ],
+    "precision": "area",
+    "name": "Jezioro Jasne, okolice Siemian",
+    "source": "Pojezierze Iławskie",
+    "url": "https://pojezierzeilawskie.pl/rezerwat-jasne/"
+  },
+  "MZ-148377E8F1": {
+    "coordinates": [
+      53.1505625,
+      20.3728125
+    ],
+    "precision": "area",
+    "name": "Okolice zagrody żubrów, Krajewo",
+    "source": "Nadleśnictwo Dwukoły",
+    "url": "https://dwukoly.olsztyn.lasy.gov.pl/pl/szlaki-piesze"
+  },
+  "MZ-252E4F5B62": {
+    "coordinates": [
+      53.4524194,
+      20.4167556
+    ],
+    "precision": "place",
+    "name": "Parking przy rezerwacie Źródła Rzeki Łyny",
+    "source": "RDOŚ w Olsztynie",
+    "url": "https://www.gov.pl/web/rdos-olsztyn/majowkawplenerze"
+  },
+  "MZ-2BD75DDF51": {
+    "coordinates": [
+      53.77687,
+      20.010553
+    ],
+    "precision": "area",
+    "name": "Rezerwat Sosny Taborskie",
+    "source": "Pojezierze Iławskie",
+    "url": "https://pojezierzeilawskie.pl/sosny-taborskie/"
+  },
+  "MZ-466541CCE8": {
+    "coordinates": [
+      53.1505625,
+      20.3728125
+    ],
+    "precision": "place",
+    "name": "592F+64 Mława",
+    "source": "Mikrowyprawy z Warszawy",
+    "url": "https://www.instagram.com/reel/DfwUdqqIXHU/"
+  },
+  "MZ-B2D1501F2E": {
+    "coordinates": [
+      53.6450717,
+      19.4817272
+    ],
+    "precision": "place",
+    "name": "Zamek w Szymbarku",
+    "source": "Narodowy Instytut Dziedzictwa",
+    "url": "https://zabytek.pl/pl/obiekty/szymbark-zamek-biskupi"
+  },
+  "MZ-F1FEB8400B": {
+    "coordinates": [
+      53.7091685,
+      19.9438107
+    ],
+    "precision": "place",
+    "name": "Lake Hill Mazury, Turystyczna 15, Ostróda",
+    "source": "Lake Hill Mazury",
+    "url": "https://www.lakehillmazury.pl/en/contact"
+  }
 }

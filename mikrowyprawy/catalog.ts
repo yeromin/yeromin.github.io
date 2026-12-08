@@ -1,6 +1,9 @@
-import { language } from "../assets/i18n.js?v=7";
+import { language, type Language } from "../assets/i18n.ts";
 
-const ukrainianLabels = {
+import type { Catalog, CatalogPlace } from "./model.ts";
+import polishLabels from "./data/labels.pl.json";
+
+const ukrainianLabels: Record<string, string> = {
   "Animals & farms": "Тварини й ферми",
   "Architecture & city walk": "Архітектура й міські прогулянки",
   "Art & exhibitions": "Мистецтво й виставки",
@@ -66,49 +69,58 @@ const ukrainianLabels = {
   "Teens & adults": "Для підлітків і дорослих",
 };
 
-let ukrainianCopy = {};
-let copyRequest;
+type Copy = Record<string, string>;
+type TranslationLanguage = Exclude<Language, "en">;
+const labels: Record<TranslationLanguage, Copy> = { uk: ukrainianLabels, pl: polishLabels };
+const copies: Partial<Record<TranslationLanguage, Copy>> = {};
+const copyRequests: Partial<Record<TranslationLanguage, Promise<Copy>>> = {};
 
-export async function loadCatalog() {
-  const response = await fetch(new URL("./data/catalog.json?v=6", import.meta.url));
-  if (!response.ok) throw new Error("Unable to load the trip catalog");
+export async function fetchData<T>(path: string): Promise<T> {
+  const response = await fetch(`/mikrowyprawy/data/${path}`, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`Unable to load ${path}`);
   return response.json();
 }
 
+export function loadCatalog() {
+  return fetchData<Catalog>("catalog.json");
+}
+
 export async function loadCatalogTranslation() {
-  if (language !== "uk") return;
+  const selected = language;
+  if (selected === "en" || copies[selected]) return;
   try {
-    copyRequest ??= fetch(new URL("./data/catalog.uk.json?v=6", import.meta.url)).then(response => {
-      if (!response.ok) throw new Error("Unable to load the Ukrainian catalog text");
-      return response.json();
-    });
-    ukrainianCopy = await copyRequest;
+    copyRequests[selected] ??= fetchData<Copy>(`catalog.${selected}.json`);
+    copies[selected] = await copyRequests[selected];
   } catch (error) {
-    copyRequest = undefined;
+    delete copyRequests[selected];
     console.warn(error);
   }
 }
 
-export function catalogLabel(text) {
-  return language === "uk" ? ukrainianLabels[text] ?? text : text;
+export function catalogLabel(text: string) {
+  return language === "en" ? text : labels[language][text] ?? text;
 }
 
-export function catalogCopy(text) {
-  return language === "uk" ? ukrainianCopy[text] ?? text : text;
+export function catalogCopy(text: string) {
+  return language === "en" ? text : copies[language]?.[text] ?? text;
 }
 
-export function ageLabel(place) {
+export function ageLabel(place: CatalogPlace) {
   if (language === "en") return place.ages;
-  if (place.ages.endsWith("+ & adults")) return `Від ${place.minAge} років`;
-  if (place.maxAge !== null) return `${place.minAge}–${place.maxAge} років`;
+  if (place.maxAge !== null) {
+    return language === "uk" ? `${place.minAge}–${place.maxAge} років` : `${place.minAge}–${place.maxAge} lat`;
+  }
+  if (place.ages.endsWith("+ & adults")) {
+    return language === "uk" ? `Від ${place.minAge} років` : `Od ${place.minAge} lat`;
+  }
   return catalogLabel(place.ages);
 }
 
-export function normalize(value) {
+export function normalize(value: string) {
   return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ł", "l").trim();
 }
 
-export function externalLink(label, url, className) {
+export function externalLink(label: string, url: string, className?: string) {
   const link = document.createElement("a");
   link.textContent = label;
   link.href = url;
