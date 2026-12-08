@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#ffffff">
   <title>Mikrowyprawy z Warszawy · yeromin</title>
   <link rel="icon" href="../assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="../assets/site.css?v=11">
-  <script type="module" src="./trips.js?v=13"></script>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script type="module" src="./trips.ts"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -22,16 +22,22 @@
       </nav>
       <select id="site-language" class="language-select" aria-label="Language" data-i18n-aria-label="language" hidden>
         <option value="en" lang="en">English</option>
+        <option value="pl" lang="pl">Polski</option>
         <option value="uk" lang="uk">Українська</option>
       </select>
     </div>
   </header>
 
   <main id="main" class="shell trip-main">
-    <h1 class="sr-only" data-i18n="trips">Trips</h1>
-    <div class="trip-intro">
-      <p><span data-i18n="tripIntro">A day-trip guide inspired by</span> <a href="https://www.instagram.com/mikrowyprawy_z_warszawy/" target="_blank" rel="noopener">@mikrowyprawy_z_warszawy</a> <span data-i18n="and">and</span> <a href="https://www.instagram.com/amazingpolandtrip/" target="_blank" rel="noopener">@amazingpolandtrip</a>.</p>
-      <a class="archive-link" href="posts/"><span data-i18n="browsePosts">Browse the Instagram post index</span><span aria-hidden="true">→</span></a>
+    <div class="trip-hero">
+      <div class="hero-copy">
+        <h1 data-i18n="tripHeading">Day trips from Warsaw</h1>
+        <div class="trip-intro">
+          <p><span data-i18n="tripIntro">A day-trip guide inspired by</span> <a href="https://www.instagram.com/mikrowyprawy_z_warszawy/" target="_blank" rel="noopener">@mikrowyprawy_z_warszawy</a> <span data-i18n="and">and</span> <a href="https://www.instagram.com/amazingpolandtrip/" target="_blank" rel="noopener">@amazingpolandtrip</a>.</p>
+          <a class="archive-link" href="posts/"><span data-i18n="browsePosts">Browse the Instagram post index</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <img src="../assets/woodland.jpg" alt="" width="1360" height="907" fetchpriority="high">
     </div>
 
     <section aria-label="Find a trip" data-i18n-aria-label="findTrip">
@@ -122,7 +128,7 @@
         </div>
       </div>
 
-      <noscript><p class="empty-state">Enable JavaScript to search and filter the archive.</p></noscript>
+      <noscript><p class="empty-state" data-i18n="noscriptTrips">Enable JavaScript to search and filter the guide.</p></noscript>
       <div id="places" class="place-grid" aria-labelledby="result-count"></div>
       <p id="empty-places" class="empty-state" data-i18n="noPlaces" hidden>No places match these filters. Try a different activity, age, or distance.</p>
     </section>
@@ -136,9 +142,9 @@
 
   <template id="place-card">
     <article class="place-card">
+      <img class="place-photo" alt="" width="360" height="210" loading="lazy" decoding="async">
       <div class="place-top"><p class="place-context"></p><span class="place-distance"></span></div>
       <div class="place-text">
-        <img class="place-photo" alt="" width="240" height="180" loading="lazy" decoding="async">
         <h3></h3>
         <p class="place-description"></p>
       </div>

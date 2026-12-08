@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#ffffff">
   <title data-i18n="postsTitle">Instagram post index · Mikrowyprawy z Warszawy</title>
   <link rel="icon" href="../../assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="../../assets/site.css?v=11">
-  <script type="module" src="./posts.js?v=9"></script>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script type="module" src="./posts.ts"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -22,6 +22,7 @@
       </nav>
       <select id="site-language" class="language-select" aria-label="Language" data-i18n-aria-label="language" hidden>
         <option value="en" lang="en">English</option>
+        <option value="pl" lang="pl">Polski</option>
         <option value="uk" lang="uk">Українська</option>
       </select>
     </div>
@@ -36,7 +37,7 @@
       <label class="field search-field"><span data-i18n="searchPosts">Search posts</span><span class="search-box"><span class="search-icon" aria-hidden="true"></span><input name="q" type="search" placeholder="Place name or post number" data-i18n-placeholder="postSearch"></span></label>
     </form>
     <p id="post-count" class="result-note" aria-live="polite">Loading posts…</p>
-    <noscript><p class="empty-state">Enable JavaScript to browse the post index.</p></noscript>
+    <noscript><p class="empty-state" data-i18n="noscriptPosts">Enable JavaScript to search the post index.</p></noscript>
     <ol id="post-list" class="post-list"></ol>
   </main>
 
