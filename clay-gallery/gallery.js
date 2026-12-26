@@ -4,6 +4,9 @@ let savedLanguage
 try{savedLanguage=localStorage.getItem('clay-language')}catch{}
 const lang=[urlLanguage,savedLanguage,'en'].find(l=>languages.includes(l))
 const translations={
+'Mama':['Mama','Мама'],'Tato':['Tato','Тато'],'Alisa':['Alisa','Аліса'],
+'Cardboard and plasticine':['Tektura i plastelina','Картон і пластилін'],
+'white handle':['biały uchwyt','біла ручка'],'pink handle':['różowy uchwyt','рожева ручка'],
 'Rotate':['Obracaj','Обертати'],'Pause':['Pauza','Пауза'],
 'Start rotation':['Włącz obracanie','Почати обертання'],
 'Pause rotation':['Wstrzymaj obracanie','Призупинити обертання'],
@@ -67,6 +70,12 @@ const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></sv
 const button=(name,d,cls='')=>'<button class="'+cls+'" title="'+name+'" aria-label="'+name+'">'+icon(d)+'</button>'
 gallery.push({id:'red-bird',title:'Red Bird',spin:'bird',prefix:'bird-',photos:['three-quarter view','front view','left side','rear view','right side','face detail'],age:7,place:'Home',date:'26 December 2026',model:'Red-Bird.glb',preview:'rb',size:'4.8 MB'})
 gallery.push({id:'blue-walker',title:'Blue Walker',spin:'blue',prefix:'blue-',photos:['three-quarter view','front view','left side','rear view','right side','face detail'],age:7,place:'Home',date:'26 December 2026'})
+const family={age:7,place:'Home',date:'26 December 2026',photos:['three-quarter view','front view','left side','three-quarter view','rear view','right side']}
+gallery.push(
+ {...family,id:'mama',title:'Mama',spin:'mama',prefix:'mama-',starts:[0,10,32,45,63,81]},
+ {...family,id:'tato',title:'Tato',spin:'tato',prefix:'tato-',starts:[0,12,42,55,66,75]},
+ {...family,id:'alisa',title:'Alisa',spin:'alisa',prefix:'alisa-',starts:[0,7,18,46,67,80],material:'Cardboard and plasticine',photos:['front view','three-quarter view','white handle','rear view','pink handle','three-quarter view']}
+)
 const main=document.querySelector('main'),layouts=[...document.querySelectorAll('.layout button')]
 const params=new URLSearchParams(location.search)
 const selected=gallery.find(item=>item.id===params.get('item'))
@@ -122,7 +131,7 @@ const observer=new ResizeObserver(measure)
 for(const card of main.children)observer.observe(card)
 
 function mount(item){
-const bird=item.spin==='bird',blue=item.spin==='blue'
+const bird=item.spin==='bird',photoOnly=!item.model
 const spinName=item.spin==='third'?'arch':item.spin
 const columns=12, frameCount=columns*8
 const photoSrc=i=>item.prefix+i+'.webp?v=2'
@@ -143,12 +152,13 @@ ${button('Expand view','M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5','expand')}
 <span class="hint">${icon('M4 9C-4 18 28 18 20 9M6 6Q12 4 18 6M9 12l4 4-4 4')}<span>Drag to rotate</span></span>
 <div class="tools">${button('Reset view','M4 5v6h6M4 11a8 8 0 1 1 2 7')+button('Zoom out','M5 12h14')+button('Zoom in','M5 12h14M12 5v14')}</div></div>
 <div class="views">${['Three-quarter','Front','Side','Back'].map((name,i)=>`<button aria-label="${name} view" aria-pressed="${i===0}"><img alt=""></button>`).join('')}</div><div class="views film"></div></section>
-<aside><span class="tag">Plasticine</span><h2>${item.title}<svg class="line" viewBox="0 0 260 19" preserveAspectRatio="none"><path d="M4 13Q106 -2 256 9M41 15Q129 6 223 13"/></svg></h2>
+<aside><span class="tag">${item.material||"Plasticine"}</span><h2>${item.title}<svg class="line" viewBox="0 0 260 19" preserveAspectRatio="none"><path d="M4 13Q106 -2 256 9M41 15Q129 6 223 13"/></svg></h2>
 <dl><div><dt>${icon('M4 6h16v15H4zM8 3v5m8-5v5M4 11h16')}Recorded</dt><dd>${item.date}</dd></div>
 <div><dt>${icon('M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0')}Place</dt><dd>${item.place}</dd></div>
 <div><dt>${icon('M4 21V11h16v10M2 21h20M4 15q2 3 4 0 2 3 4 0 2 3 4 0 2 3 4 0M12 11V7m0-3v-2')}Alice’s age</dt><dd>${item.age} years old</dd></div></dl>
 <a download="${item.model}" aria-disabled="true">${icon('M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5')}Download 3D model</a><small>GLB · ${item.size}</small></aside>`
 el.classList.add('arched')
+el.classList.toggle('photo-only',photoOnly)
 main.append(el)
 if(!selected){
 const heading=el.querySelector('h2')
@@ -164,7 +174,7 @@ details.innerHTML='View details '+icon('M4 12h16m-6-6 6 6-6 6')
 details.setAttribute('aria-label',t('View details')+' · '+t(item.title))
 el.querySelector('section').append(details)
 }
-if(blue){el.querySelector('a[download]').remove();el.querySelector('small').remove()}
+if(photoOnly){el.querySelector('a[download]').remove();el.querySelector('small').remove()}
 const $=s=>el.querySelector(s),c=$('canvas'),stage=$('.stage'),poster=$('.poster'),thumbs=[...el.querySelectorAll('.views button')]
 let a=angles[0],b=.15,z=1,prev,pending=false,paint
 const photos=$('.photos'),still=$('.still'),strip=$('.film'),modes=[...el.querySelectorAll('.modes button')]
@@ -187,7 +197,7 @@ function showPhoto(i){
  Array.from(strip.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',k===photoIndex))
 }
 let position=0,drag=null,loaded=false
-const startFrames=blue?[0,94,72,40,27,83]:bird?[0,11,84,61,32,21]:[0,84,12,33,56,73]
+const startFrames=item.starts??(item.spin==='blue'?[0,94,72,40,27,83]:bird?[0,11,84,61,32,21]:[0,84,12,33,56,73])
 const wrap=n=>(Math.round(n)%frameCount+frameCount)%frameCount
 const spin=$('.spin')
 spin.style.backgroundSize=columns*100+'% 800%'
@@ -254,7 +264,7 @@ photos.onkeydown=e=>{
  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();pauseSpin();turn(position+(e.key==='ArrowRight'?1:-1))}
 }
 function mode(k){
- if(k===1&&blue)return
+ if(k===1&&photoOnly)return
  pauseSpin()
  playback.disabled=k===1&&!paint
  el.classList.toggle('showPhotos',k===0)
