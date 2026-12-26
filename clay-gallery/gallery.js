@@ -55,11 +55,11 @@ function showPhoto(i){
  Array.from(strip.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',k===photoIndex))
 }
 let position=0,drag=null,loaded=false
-const startFrames=bird?[0,11,84,61,32,21]:arched?[0,84,12,33,56,73]:[0,0,88,54,43,23]
+const startFrames=bird?[0,11,84,61,32,21]:arched?[0,84,12,33,56,73]:[0,92,79,49,39,21]
 const wrap=n=>(Math.round(n)%frameCount+frameCount)%frameCount
 const spin=$('.spin')
 spin.style.backgroundSize=columns*100+'% 800%'
-spin.style.backgroundImage='url('+spinName+'-hq.webp)'
+spin.style.backgroundImage='url('+spinName+'-hq.webp'+(item.spin==='high'?'?v=2':'')+')'
 function turn(n){
  position=wrap(n)
  still.hidden=true
