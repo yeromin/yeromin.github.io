@@ -1,15 +1,23 @@
-const gallery=[{title:'Curly Tail',age:7,place:'Bukowińska, Warsaw',date:'26 December 2026',model:'Curly-Tail.glb',preview:'view',size:'26.1 MB'}]
+const gallery=[{title:'Curly Tail',prefix:'curly-',photos:['three-quarter view','close-up from above','front view','side view','rear view','tail detail'],age:7,place:'Bukowińska, Warsaw',date:'26 December 2026',model:'Curly-Tail.glb',preview:'view',size:'26.1 MB'}]
 const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
 const button=(name,d,cls='')=>'<button class="'+cls+'" title="'+name+'" aria-label="'+name+'">'+icon(d)+'</button>'
 const angles=[-.16,-1.34,-2.94,1.79]
 for(const item of gallery)mount(item)
 async function mount(item){
 const el=document.createElement('article')
-el.innerHTML=`<section><div class="stage"><img class="poster" src="${item.preview}0.webp" alt="${item.title}"><canvas tabindex="0" aria-label="Rotate ${item.title} by dragging or using arrow keys"></canvas>
+el.innerHTML=`<section><div class="modes" role="group" aria-label="Gallery mode">
+<button aria-pressed="false">${icon('M3 4H21V20H3ZM3 17l6-6 4 4 3-3 5 5M16 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0')}Photos</button>
+<button aria-pressed="true">${icon('M12 2 3 7v10l9 5 9-5V7L12 2M3 7l9 5 9-5M12 12v10')}3D model</button></div>
+<div class="stage"><div class="photos" tabindex="0" role="region" aria-label="Original photos">
+<img class="still" draggable="false" alt="">
+${button('Previous photo','M15 5l-7 7 7 7','back')}
+${button('Next photo','M9 5l7 7-7 7','next')}
+<span class="count" aria-live="polite"></span></div>
+<img class="poster" src="${item.preview}0.webp" alt="${item.title}"><canvas tabindex="0" aria-label="Rotate ${item.title} by dragging or using arrow keys"></canvas>
 ${button('Expand view','M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5','expand')}
 <span class="hint">${icon('M4 9C-4 18 28 18 20 9M6 6Q12 4 18 6M9 12l4 4-4 4')}<span>Drag to rotate</span></span>
 <div class="tools">${button('Reset view','M4 5v6h6M4 11a8 8 0 1 1 2 7')+button('Zoom out','M5 12h14')+button('Zoom in','M5 12h14M12 5v14')}</div></div>
-<div class="views">${['Three-quarter','Front','Side','Back'].map((name,i)=>`<button aria-label="${name} view" aria-pressed="${i===0}"><img alt="" src="${item.preview}${i}.webp"></button>`).join('')}</div></section>
+<div class="views">${['Three-quarter','Front','Side','Back'].map((name,i)=>`<button aria-label="${name} view" aria-pressed="${i===0}"><img alt="" src="${item.preview}${i}.webp"></button>`).join('')}</div><div class="views film"></div></section>
 <aside><span class="tag">Plasticine</span><h2>${item.title}<svg class="line" viewBox="0 0 260 19" preserveAspectRatio="none"><path d="M4 13Q106 -2 256 9M41 15Q129 6 223 13"/></svg></h2>
 <dl><div><dt>${icon('M4 6h16v15H4zM8 3v5m8-5v5M4 11h16')}Recorded</dt><dd>${item.date}</dd></div>
 <div><dt>${icon('M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0')}Place</dt><dd>${item.place}</dd></div>
@@ -18,7 +26,38 @@ ${button('Expand view','M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5','expand')}
 document.querySelector('main').append(el)
 const $=s=>el.querySelector(s),c=$('canvas'),stage=$('.stage'),poster=$('.poster'),thumbs=[...el.querySelectorAll('.views button')]
 let a=angles[0],b=.18,z=1,prev,pending=false,paint
-function draw(){if(!paint||pending)return;pending=true;requestAnimationFrame(()=>{pending=false;paint();poster.hidden=true})}
+const photos=$('.photos'),still=$('.still'),strip=$('.film'),modes=[...el.querySelectorAll('.modes button')]
+let photoIndex=0,origin
+item.photos.forEach((description,i)=>{
+ const btn=document.createElement('button')
+ btn.setAttribute('aria-label','View photo '+(i+1)+', '+description)
+ btn.innerHTML='<img alt="" src="'+item.prefix+i+'.webp">'
+ btn.onclick=()=>showPhoto(i)
+ strip.append(btn)
+})
+function showPhoto(i){
+ photoIndex=(i+item.photos.length)%item.photos.length
+ const src=item.prefix+photoIndex+'.webp'
+ still.src=src
+ still.alt=item.title+', '+item.photos[photoIndex]
+ photos.style.setProperty('--image','url("'+src+'")')
+ $('.count').textContent=(photoIndex+1)+' / '+item.photos.length
+ Array.from(strip.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',k===photoIndex))
+}
+modes.forEach((btn,k)=>btn.onclick=()=>{
+ el.classList.toggle('showPhotos',k===0)
+ modes.forEach((m,i)=>m.setAttribute('aria-pressed',i===k))
+ if(k===1)draw()
+})
+showPhoto(0)
+$('.back').onclick=()=>showPhoto(photoIndex-1)
+$('.next').onclick=()=>showPhoto(photoIndex+1)
+photos.onkeydown=e=>{
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();showPhoto(photoIndex+(e.key==='ArrowRight'?1:-1))}
+}
+still.onpointerdown=e=>{origin=e.clientX;still.setPointerCapture(e.pointerId)}
+still.onpointerup=e=>{if(Math.abs(e.clientX-origin)>32)showPhoto(photoIndex+(e.clientX<origin?1:-1));origin=undefined}
+function draw(){if(el.classList.contains("showPhotos"))return;if(!paint||pending)return;pending=true;requestAnimationFrame(()=>{pending=false;paint();poster.hidden=true})}
 function select(i){a=angles[i];b=.18;z=1;poster.src=item.preview+i+'.webp';thumbs.forEach((t,k)=>t.setAttribute('aria-pressed',i===k));draw()}
 thumbs.forEach((t,i)=>t.onclick=()=>select(i))
 function rotate(x,y){a+=x;b-=y;thumbs.forEach(t=>t.setAttribute('aria-pressed',false));draw()}

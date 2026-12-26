@@ -6,6 +6,20 @@ canvas,.poster{position:absolute;inset:4% 0 8%;width:100%;height:88%;object-fit:
 aside{align-self:start;padding:clamp(25px,6vh,80px) 0 0}.tag{display:inline-block;font-size:15px;font-weight:650;color:#6045b5;background:#f0eafe;padding:6px 15px;border-radius:20px;transform:rotate(-3deg)}h2{font-size:clamp(48px,5vw,76px);letter-spacing:-1.6px;line-height:1.05;margin:17px 0 0;width:fit-content}.line{width:100%;height:19px;display:block;color:#ff9367;stroke-width:5}dl{margin:32px 0}dl div{display:flex;align-items:center;padding:17px 0;border-bottom:1px solid #e9e6e3}dt{gap:11px;width:40%;color:#676779;font-size:15px}dd{font-weight:600;margin:0;flex:1}dt svg{color:#7262da}a{background:#5b4cd6;color:white;font-weight:650;padding:17px 22px;border-radius:17px;gap:10px}a:hover{background:#4938be}small{display:block;text-align:center;margin:11px;color:#737284;font-size:14px}.large{position:fixed;inset:0;z-index:5;height:100dvh;border-radius:0}body:has(.large){overflow:hidden}
 @media(max-width:850px){article{grid-template-columns:1fr;gap:28px;margin-top:26px}aside{padding:0}.stage{height:min(78vw,520px)}.views button{width:20%;max-width:84px;height:auto;aspect-ratio:1.1}.views{gap:10px;margin-top:12px}.logo{width:41px;height:41px}header{padding:18px 0}h1{gap:6px}dl{margin:15px 0}.large{height:100dvh}}
 @media(max-width:560px){.privacy{font-size:0;gap:0}.stage{height:95vw;border-radius:20px}.large{height:100dvh}.hint{font-size:13px;left:14px;bottom:17px}.tools{bottom:10px;right:10px}.expand{right:10px;top:10px}button{width:34px;height:34px}canvas,.poster{height:81%;top:6%}.stage:after{top:78%}dd{font-size:15px}dt{width:37%}}
+.modes{display:flex;width:fit-content;margin:0 auto 16px;padding:4px;background:#efedf8;border-radius:30px}
+.modes button{border-radius:24px;width:auto;gap:8px;font-size:15px;font-weight:650;padding:0 20px;height:40px;color:#56556c}
+.modes button[aria-pressed=false]{background:transparent}
+.modes button[aria-pressed=true]{color:#5444c8;box-shadow:0 2px 6px #30226f1c}
+.modes svg{width:18px}.photos,.film,.showPhotos .stage>:is(.poster,canvas,.tools,.hint),.showPhotos .views:not(.film){display:none}
+.showPhotos .photos,.showPhotos .film{display:flex}
+.photos{position:absolute;inset:0;align-items:center;justify-content:center;isolation:isolate;background:#dad5cc}
+.photos:before{content:'';position:absolute;inset:-40px;background:var(--image) center 26%/cover;filter:blur(35px);z-index:-1}
+.still{height:100%;width:auto;aspect-ratio:512/600;max-width:100%;object-fit:cover;object-position:50% 0%;touch-action:pan-y;cursor:grab;user-select:none}
+.large .still{width:100%;object-fit:contain;object-position:center}
+.photos button,.count{position:absolute;box-shadow:0 2px 9px #30226f20}.back{left:12px}.next{right:12px}.count{bottom:14px;padding:5px 13px;border-radius:20px;background:#1a1929af;color:white;font-size:14px;font-weight:600}
+.film button{overflow:hidden;flex-shrink:1;min-width:0}.film img{object-fit:cover;object-position:50% 12%;height:100%;border-radius:12px}.film button[aria-pressed=true]{outline:2px solid #fff;outline-offset:-4px}
+@media(min-width:851px){article{margin-top:32px}aside{margin-top:55px}.stage:not(.large){height:clamp(420px,55vh,640px)}}
+@media(max-width:560px){.film{gap:5px}.film button{border-radius:10px;aspect-ratio:.86}.film img{border-radius:8px}.back{left:6px}.next{right:6px}.modes button{padding:0 15px}.stage.showPhotos{height:105vw}.showPhotos .stage:not(.large){height:105vw}}
 </style>
 <header><h1><svg class="logo" viewBox="0 0 60 60"><path fill="#ffca48" stroke="none" d="M30 12C38-7 54 4 47 19C66 17 61 39 48 38C60 55 38 62 32 48C25 68 6 55 14 41C-5 44-3 21 12 23C0 7 22-2 30 12Z"/><path d="M23 23v4m13-4v4M21 33q8 11 18 0" stroke-width="3"/></svg>Alice’s Clay Gallery</h1></header>
-<main></main><script src="raster.js"></script><script src="gallery.js"></script></html>
+<main></main><script src="raster.js"></script><script src="gallery.js?v=photos1"></script></html>
