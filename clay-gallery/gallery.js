@@ -8,6 +8,9 @@ gallery.push({title:'Red Bird',spin:'bird',prefix:'bird-',photos:['three-quarter
 for(const item of gallery)mount(item)
 function mount(item){
 const bird=item.spin==='bird'
+const hq=item.spin==='third'
+const columns=hq?12:8, frameCount=columns*8
+const photoSrc=i=>item.prefix+i+'.webp'+(hq?'?v=2':'')
 const angles=bird?[-2.3,-1.42,-.13,1.73]:arched?[-.04,-1.05,-2.71,2.1]:[-.16,-1.34,-2.94,1.79]
 
 const el=document.createElement('article')
@@ -38,13 +41,13 @@ const photos=$('.photos'),still=$('.still'),strip=$('.film'),modes=[...el.queryS
 item.photos.forEach((description,i)=>{
  const btn=document.createElement('button')
  btn.setAttribute('aria-label','View photo '+(i+1)+', '+description)
- btn.innerHTML='<img alt="" src="'+item.prefix+i+'.webp">'
+ btn.innerHTML='<img alt="" src="'+photoSrc(i)+'">'
  btn.onclick=()=>showPhoto(i)
  strip.append(btn)
 })
 function showPhoto(i){
  const photoIndex=i;position=startFrames[i];spin.hidden=true;still.hidden=false
- const src=item.prefix+photoIndex+'.webp'
+ const src=photoSrc(photoIndex)
  still.src=src
  still.alt=item.title+', '+item.photos[photoIndex]
  photos.style.setProperty('--image','url("'+src+'")')
@@ -52,19 +55,20 @@ function showPhoto(i){
  Array.from(strip.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',k===photoIndex))
 }
 let position=0,drag=null,loaded=false
-const startFrames=bird?[0,8,56,36,21,15]:arched?[0,54,10,26,41,52]:[0,60,55,43,33,16]
-const wrap=n=>(Math.round(n)%64+64)%64
+const startFrames=bird?[0,8,56,36,21,15]:arched?[0,84,12,33,56,73]:[0,60,55,43,33,16]
+const wrap=n=>(Math.round(n)%frameCount+frameCount)%frameCount
 const spin=$('.spin')
-spin.style.backgroundImage='url('+item.spin+'-spin.webp)'
+spin.style.backgroundSize=columns*100+'% 800%'
+spin.style.backgroundImage=hq?'url(arch-hq.webp)':'url('+item.spin+'-spin.webp)'
 function turn(n){
  position=wrap(n)
  still.hidden=true
  spin.hidden=false
- spin.style.backgroundPosition=((position%8)*100/7)+'% '+(Math.floor(position/8)*100/7)+'%'
+ spin.style.backgroundPosition=((position%columns)*100/(columns-1))+'% '+(Math.floor(position/columns)*100/7)+'%'
  $('.count').textContent='360° · Drag to rotate'
  Array.from(strip.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',startFrames[k]===position))
 }
-photos.style.setProperty('--image','url("'+item.prefix+'0.webp")')
+photos.style.setProperty('--image','url("'+photoSrc(0)+'")')
 photos.onpointerdown=e=>{
  if(e.target.closest('button')||e.button!==0)return
  drag={x:e.clientX,idx:position,id:e.pointerId}
@@ -72,12 +76,12 @@ photos.onpointerdown=e=>{
 }
 photos.onpointermove=e=>{
  if(!drag||drag.id!==e.pointerId)return
- const d=Math.round((e.clientX-drag.x)*64/Math.max(300,photos.clientWidth*.85))
+ const d=Math.round((e.clientX-drag.x)*frameCount/Math.max(300,photos.clientWidth*.85))
  if(wrap(d+drag.idx)!==position)turn(d+drag.idx)
 }
 photos.onlostpointercapture=()=>drag=null
-$('.back').onclick=()=>turn(position-4)
-$('.next').onclick=()=>turn(position+4)
+$('.back').onclick=()=>turn(position-frameCount/16)
+$('.next').onclick=()=>turn(position+frameCount/16)
 photos.onkeydown=e=>{
  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();turn(position+(e.key==='ArrowRight'?1:-1))}
 }
