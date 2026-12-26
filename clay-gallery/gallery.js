@@ -4,6 +4,9 @@ let savedLanguage
 try{savedLanguage=localStorage.getItem('clay-language')}catch{}
 const lang=[urlLanguage,savedLanguage,'en'].find(l=>languages.includes(l))
 const translations={
+'Rotate':['Obracaj','Обертати'],'Pause':['Pauza','Пауза'],
+'Start rotation':['Włącz obracanie','Почати обертання'],
+'Pause rotation':['Wstrzymaj obracanie','Призупинити обертання'],
 'Back to gallery':['Wróć do galerii','До галереї'],
 'Alice’s Clay Gallery':['Figurki Alicji z plasteliny','Пластилінові фігурки Аліси'],
 'Curly Tail':['Zakręcony Ogonek','Кучерявий Хвостик'],
@@ -135,6 +138,7 @@ ${button('Previous photo','M15 5l-7 7 7 7','back')}
 ${button('Next photo','M9 5l7 7-7 7','next')}
 <span class="count" aria-live="polite"></span></div>
 <img class="poster" alt="${item.title}"><canvas tabindex="0" aria-label="${t(item.title)} · ${t('Drag or use arrow keys to rotate')}"></canvas>
+<button type="button" class="play-spin"></button>
 ${button('Expand view','M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5','expand')}
 <span class="hint">${icon('M4 9C-4 18 28 18 20 9M6 6Q12 4 18 6M9 12l4 4-4 4')}<span>Drag to rotate</span></span>
 <div class="tools">${button('Reset view','M4 5v6h6M4 11a8 8 0 1 1 2 7')+button('Zoom out','M5 12h14')+button('Zoom in','M5 12h14M12 5v14')}</div></div>
@@ -173,6 +177,7 @@ item.photos.forEach((description,i)=>{
  strip.append(btn)
 })
 function showPhoto(i){
+ pauseSpin()
  const photoIndex=i;position=startFrames[i];spin.hidden=true;still.hidden=false
  const src=photoSrc(photoIndex)
  still.src=src
@@ -187,17 +192,47 @@ const wrap=n=>(Math.round(n)%frameCount+frameCount)%frameCount
 const spin=$('.spin')
 spin.style.backgroundSize=columns*100+'% 800%'
 spin.style.backgroundImage='url('+spinName+'-hq.webp)'
+const playback=$('.play-spin')
+let timer=null
+function playbackLabel(){
+ const playing=timer!==null
+ const label=t(playing?'Pause rotation':'Start rotation')
+ playback.title=label
+ playback.setAttribute('aria-label',label+' · '+t(item.title))
+ playback.innerHTML=icon(playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M6 4l13 8-13 8z')+t(playing?'Pause':'Rotate')
+}
+function pauseSpin(){
+ if(timer===null)return
+ clearInterval(timer)
+ timer=null
+ playbackLabel()
+}
+playback.onclick=()=>{
+ if(timer!==null)return pauseSpin()
+ const photoMode=el.classList.contains('showPhotos')
+ if(photoMode)turn(position)
+ timer=setInterval(()=>{
+  if(photoMode)turn(position+1)
+  else if(paint)rotate(2*Math.PI/frameCount,0)
+ },8000/frameCount)
+ playbackLabel()
+}
+playbackLabel()
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseSpin()})
+window.addEventListener('pagehide',pauseSpin)
 function turn(n){
  position=wrap(n)
  still.hidden=true
  spin.hidden=false
  spin.style.backgroundPosition=((position%columns)*100/(columns-1))+'% '+(Math.floor(position/columns)*100/7)+'%'
- $('.count').textContent='360° · '+t('Drag to rotate')
+ const hint='360° · '+t('Drag to rotate')
+ if($('.count').textContent!==hint)$('.count').textContent=hint
  Array.from(strip.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',startFrames.indexOf(position)===k))
 }
 photos.style.setProperty('--image','url("'+photoSrc(0)+'")')
 photos.onpointerdown=e=>{
  if(e.target.closest('button')||e.button!==0)return
+ pauseSpin()
  drag={x:e.clientX,y:e.clientY,idx:position,id:e.pointerId}
  photos.setPointerCapture(e.pointerId)
 }
@@ -213,13 +248,15 @@ photos.onpointerup=e=>{
  drag=null
 }
 photos.onlostpointercapture=()=>drag=null
-$('.back').onclick=()=>turn(position-frameCount/16)
-$('.next').onclick=()=>turn(position+frameCount/16)
+$('.back').onclick=()=>{pauseSpin();turn(position-frameCount/16)}
+$('.next').onclick=()=>{pauseSpin();turn(position+frameCount/16)}
 photos.onkeydown=e=>{
- if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();turn(position+(e.key==='ArrowRight'?1:-1))}
+ if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();pauseSpin();turn(position+(e.key==='ArrowRight'?1:-1))}
 }
 function mode(k){
  if(k===1&&blue)return
+ pauseSpin()
+ playback.disabled=k===1&&!paint
  el.classList.toggle('showPhotos',k===0)
  modes.forEach((m,i)=>m.setAttribute('aria-pressed',i===k))
  if(k===1){
@@ -236,7 +273,7 @@ turn(0)
 mode(0)
 
 function draw(){if(el.classList.contains("showPhotos"))return;if(!paint||pending)return;pending=true;requestAnimationFrame(()=>{pending=false;paint();poster.hidden=true})}
-function select(i){a=angles[i];b=.15;z=1;poster.src=item.preview+i+'.webp';thumbs.forEach((t,k)=>t.setAttribute('aria-pressed',i===k));draw()}
+function select(i){pauseSpin();a=angles[i];b=.15;z=1;poster.src=item.preview+i+'.webp';thumbs.forEach((t,k)=>t.setAttribute('aria-pressed',i===k));draw()}
 thumbs.forEach((t,i)=>t.onclick=()=>select(i))
 function rotate(x,y){a+=x;b-=y;thumbs.forEach(t=>t.setAttribute('aria-pressed',false));draw()}
 function zoom(f){z=Math.max(.5,Math.min(3,z*f));draw()}
@@ -244,10 +281,10 @@ const [reset,minus,plus]=el.querySelectorAll('.tools button')
 reset.onclick=()=>select(0);minus.onclick=()=>zoom(.83);plus.onclick=()=>zoom(1.2)
 $('.expand').onclick=function(){const open=stage.classList.toggle('large');this.title=t(open?'Close view':'Expand view');this.setAttribute('aria-label',this.title);this.innerHTML=icon(open?'M5 5l14 14M19 5L5 19':'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('large'))$('.expand').click()})
-c.onpointerdown=e=>{prev=e;c.setPointerCapture(e.pointerId)}
+c.onpointerdown=e=>{pauseSpin();prev=e;c.setPointerCapture(e.pointerId)}
 c.onpointermove=e=>{if(prev){rotate((e.clientX-prev.clientX)*.009,(e.clientY-prev.clientY)*.009);prev=e}}
 c.onlostpointercapture=()=>prev=null
-c.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();rotate(({ArrowLeft:-.2,ArrowRight:.2})[e.key]||0,({ArrowUp:-.2,ArrowDown:.2})[e.key]||0)}}
+c.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();pauseSpin();rotate(({ArrowLeft:-.2,ArrowRight:.2})[e.key]||0,({ArrowUp:-.2,ArrowDown:.2})[e.key]||0)}}
 async function loadModel(){
 const parts=bird?1:5
 try{
@@ -288,6 +325,7 @@ const loc=g.getUniformLocation(p,'q')
 paint=()=>{const s=18.4*z*Math.min(c.width,c.height);g.viewport(0,0,c.width,c.height);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.uniform4f(loc,a,b,s/c.width,s/c.height);g.drawElements(g.TRIANGLES,model[0].length,g.UNSIGNED_INT,0)}
 }else{
 const ctx=c.getContext('2d');paint=()=>ctx.putImageData(new ImageData(render(model,c.width,c.height,a,b,z),c.width,c.height),0,0)}
+playback.disabled=false
 new ResizeObserver(()=>{let r=Math.min(devicePixelRatio,2);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);draw()}).observe(c)
 }catch(e){if(!$('aside > a').href){$('aside > a').href=location.href;$('aside > a').removeAttribute('download');$('aside > a').removeAttribute('aria-disabled');$('aside > a').textContent=t('Retry loading model');$('small').textContent=t('Download interrupted')}$('.hint span').textContent=t('Choose a view below');console.error(e)}
 }
