@@ -1,3 +1,63 @@
+const languages=['en','pl','uk']
+const urlLanguage=new URLSearchParams(location.search).get('lang')
+let savedLanguage
+try{savedLanguage=localStorage.getItem('clay-language')}catch{}
+const lang=[urlLanguage,savedLanguage,'en'].find(l=>languages.includes(l))
+const translations={
+'Alice’s Clay Gallery':['Figurki Alicji z plasteliny','Пластилінові фігурки Аліси'],
+'Curly Tail':['Zakręcony Ogonek','Кучерявий Хвостик'],
+'Red Bird':['Czerwony Ptaszek','Червона Пташка'],
+'Blue Walker':['Niebieski Wędrowiec','Синій Мандрівник'],
+'Figures':['Figurki','Фігурки'],'Language':['Język','Мова'],
+'Gallery layout':['Układ galerii','Вигляд галереї'],
+'List':['Lista','Список'],'Masonry':['Mozaika','Мозаїка'],
+'Gallery mode':['Tryb wyświetlania','Режим перегляду'],
+'Photos':['Zdjęcia','Фото'],'3D model':['Model 3D','3D-модель'],
+'Original photos':['Oryginalne zdjęcia','Оригінальні фото'],
+'Previous photo':['Poprzednie zdjęcie','Попереднє фото'],
+'Next photo':['Następne zdjęcie','Наступне фото'],
+'Expand view':['Powiększ widok','Розгорнути'],'Close view':['Zamknij widok','Згорнути'],
+'Reset view':['Przywróć widok','Скинути вигляд'],'Zoom in':['Przybliż','Наблизити'],'Zoom out':['Oddal','Віддалити'],
+'Drag to rotate':['Przeciągnij, aby obrócić','Перетягніть, щоб обернути'],
+'Drag or use arrow keys to rotate':['Przeciągnij lub użyj strzałek, aby obrócić','Перетягніть або обертайте стрілками'],
+'Plasticine':['Plastelina','Пластилін'],'Recorded':['Data nagrania','Дата зйомки'],'Place':['Miejsce','Місце'],
+'Home':['W domu','Вдома'],'Alice’s age':['Wiek Alicji','Вік Аліси'],'7 years old':['7 lat','7 років'],
+'26 December 2026':['26 grudnia 2026','26 грудня 2026'],
+'Download 3D model':['Pobierz model 3D','Завантажити 3D-модель'],
+'View details':['Zobacz szczegóły','Докладніше'],'View photo':['Zobacz zdjęcie','Переглянути фото'],
+'three-quarter view':['widok w trzech czwartych','ракурс у три чверті'],
+'front view':['widok z przodu','вигляд спереду'],'left side':['lewy bok','лівий бік'],
+'rear view':['widok z tyłu','вигляд ззаду'],'right side':['prawy bok','правий бік'],
+'side of the face':['profil','профіль'],'face detail':['zbliżenie twarzy','обличчя зблизька'],
+'Three-quarter view':['Widok w trzech czwartych','Ракурс у три чверті'],'Front view':['Widok z przodu','Вигляд спереду'],
+'Side view':['Widok z boku','Вигляд збоку'],'Back view':['Widok z tyłu','Вигляд ззаду'],
+'Loading 3D model':['Ładowanie modelu 3D','Завантаження 3D-моделі'],
+'Retry loading model':['Spróbuj ponownie','Спробувати ще раз'],
+'Download interrupted':['Pobieranie przerwane','Завантаження перервано'],
+'Choose a view below':['Wybierz widok poniżej','Виберіть ракурс нижче']
+}
+function t(key){return translations[key]?.[languages.indexOf(lang)-1]??key}
+document.documentElement.lang=lang
+document.title=t(document.title)
+for(const btn of document.querySelectorAll('[data-lang]')){
+ btn.setAttribute('aria-pressed',btn.dataset.lang===lang)
+ btn.onclick=()=>{
+  const url=new URL(location.href)
+  url.searchParams.set('lang',btn.dataset.lang)
+  try{localStorage.setItem('clay-language',btn.dataset.lang)}catch{}
+  location.replace(url.href)
+ }
+}
+function translateLabels(){
+ if(lang==='en')return
+ for(const el of document.querySelectorAll('header *,header,.languages,.layout,.layout *,article *')){
+  for(const key of ['aria-label','title','alt'])if(el.hasAttribute(key))el.setAttribute(key,t(el.getAttribute(key)))
+  for(const node of el.childNodes)if(node.nodeType===3&&node.data.trim()){
+   const key=node.data.trim()
+   if(t(key)!==key)node.data=node.data.replace(key,t(key))
+  }
+ }
+}
 const gallery=[{title:'Curly Tail',spin:'third',age:7,place:'Home',date:'26 December 2026',model:'Curly-Tail-Arched.glb',preview:'pose',size:'24.5 MB',prefix:'arch-',photos:['three-quarter view','front view','left side','rear view','right side','side of the face']}]
 const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
 const button=(name,d,cls='')=>'<button class="'+cls+'" title="'+name+'" aria-label="'+name+'">'+icon(d)+'</button>'
@@ -5,6 +65,7 @@ gallery.push({title:'Red Bird',spin:'bird',prefix:'bird-',photos:['three-quarter
 gallery.push({title:'Blue Walker',spin:'blue',prefix:'blue-',photos:['three-quarter view','front view','left side','rear view','right side','face detail'],age:7,place:'Home',date:'26 December 2026'})
 const main=document.querySelector('main'),layouts=[...document.querySelectorAll('.layout button')]
 for(const item of gallery)mount(item)
+translateLabels()
 function measure(){
  if(!main.classList.contains('grid'))return
  for(const card of main.children)card.style.gridRowEnd='span '+Math.ceil(card.getBoundingClientRect().height+24)
@@ -40,11 +101,11 @@ el.id=blue?'blue-walker':bird?'red-bird':'curly-tail';el.className='showPhotos '
 <button aria-pressed="false">${icon('M3 4H21V20H3ZM3 17l6-6 4 4 3-3 5 5M16 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0')}Photos</button>
 <button aria-pressed="true">${icon('M12 2 3 7v10l9 5 9-5V7L12 2M3 7l9 5 9-5M12 12v10')}3D model</button></div>
 <div class="stage"><div class="photos" tabindex="0" role="region" aria-label="Original photos">
-<div class="spin" role="img" aria-label="Drag to turn ${item.title}"></div><img hidden class="still" draggable="false" alt="">
+<div class="spin" role="img" aria-label="${t(item.title)} · ${t('Drag to rotate')}"></div><img hidden class="still" draggable="false" alt="">
 ${button('Previous photo','M15 5l-7 7 7 7','back')}
 ${button('Next photo','M9 5l7 7-7 7','next')}
 <span class="count" aria-live="polite"></span></div>
-<img class="poster" alt="${item.title}"><canvas tabindex="0" aria-label="Rotate ${item.title} by dragging or using arrow keys"></canvas>
+<img class="poster" alt="${item.title}"><canvas tabindex="0" aria-label="${t(item.title)} · ${t('Drag or use arrow keys to rotate')}"></canvas>
 ${button('Expand view','M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5','expand')}
 <span class="hint">${icon('M4 9C-4 18 28 18 20 9M6 6Q12 4 18 6M9 12l4 4-4 4')}<span>Drag to rotate</span></span>
 <div class="tools">${button('Reset view','M4 5v6h6M4 11a8 8 0 1 1 2 7')+button('Zoom out','M5 12h14')+button('Zoom in','M5 12h14M12 5v14')}</div></div>
@@ -59,7 +120,7 @@ main.append(el)
 const details=document.createElement('button')
 details.className='detail'
 details.innerHTML='View details '+icon('M4 12h16m-6-6 6 6-6 6')
-details.setAttribute('aria-label','View '+item.title+' details')
+details.setAttribute('aria-label',t('View details')+' · '+t(item.title))
 details.onclick=()=>layout('list',el)
 el.append(details)
 if(blue){el.querySelector('aside a').remove();el.querySelector('small').remove()}
@@ -69,7 +130,7 @@ const photos=$('.photos'),still=$('.still'),strip=$('.film'),modes=[...el.queryS
 
 item.photos.forEach((description,i)=>{
  const btn=document.createElement('button')
- btn.setAttribute('aria-label','View photo '+(i+1)+', '+description)
+ btn.setAttribute('aria-label',t('View photo')+' '+(i+1)+', '+t(description))
  btn.innerHTML='<img alt="" src="'+photoSrc(i)+'">'
  btn.onclick=()=>showPhoto(i)
  strip.append(btn)
@@ -78,7 +139,7 @@ function showPhoto(i){
  const photoIndex=i;position=startFrames[i];spin.hidden=true;still.hidden=false
  const src=photoSrc(photoIndex)
  still.src=src
- still.alt=item.title+', '+item.photos[photoIndex]
+ still.alt=t(item.title)+', '+t(item.photos[photoIndex])
  photos.style.setProperty('--image','url("'+src+'")')
  $('.count').textContent=(photoIndex+1)+' / '+item.photos.length
  Array.from(strip.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',k===photoIndex))
@@ -94,7 +155,7 @@ function turn(n){
  still.hidden=true
  spin.hidden=false
  spin.style.backgroundPosition=((position%columns)*100/(columns-1))+'% '+(Math.floor(position/columns)*100/7)+'%'
- $('.count').textContent='360° · Drag to rotate'
+ $('.count').textContent='360° · '+t('Drag to rotate')
  Array.from(strip.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',startFrames.indexOf(position)===k))
 }
 photos.style.setProperty('--image','url("'+photoSrc(0)+'")')
@@ -138,7 +199,7 @@ function rotate(x,y){a+=x;b-=y;thumbs.forEach(t=>t.setAttribute('aria-pressed',f
 function zoom(f){z=Math.max(.5,Math.min(3,z*f));draw()}
 const [reset,minus,plus]=el.querySelectorAll('.tools button')
 reset.onclick=()=>select(0);minus.onclick=()=>zoom(.83);plus.onclick=()=>zoom(1.2)
-$('.expand').onclick=function(){const open=stage.classList.toggle('large');this.title=open?'Close view':'Expand view';this.setAttribute('aria-label',this.title);this.innerHTML=icon(open?'M5 5l14 14M19 5L5 19':'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5')}
+$('.expand').onclick=function(){const open=stage.classList.toggle('large');this.title=t(open?'Close view':'Expand view');this.setAttribute('aria-label',this.title);this.innerHTML=icon(open?'M5 5l14 14M19 5L5 19':'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('large'))$('.expand').click()})
 c.onpointerdown=e=>{prev=e;c.setPointerCapture(e.pointerId)}
 c.onpointermove=e=>{if(prev){rotate((e.clientX-prev.clientX)*.009,(e.clientY-prev.clientY)*.009);prev=e}}
@@ -149,13 +210,13 @@ const parts=bird?1:5
 try{
 const link=$('a[download]'),caption=$('small')
 let done=0
-caption.textContent='Loading 3D model…'
+caption.textContent=t('Loading 3D model')+'…'
 const chunks=await Promise.all(Array.from({length:parts},async(_,i)=>{
 const response=await fetch(bird?'bird.bin.0':'arched.bin.'+i)
 if(!response.ok)throw Error('Model unavailable')
 const bytes=await response.arrayBuffer()
 if(bytes.byteLength!==(bird?2406433:(i===4?370251:3000000)))throw Error('Incomplete file')
-caption.textContent='Loading 3D model · '+Math.round(++done/parts*100)+'%'
+caption.textContent=t('Loading 3D model')+' · '+Math.round(++done/parts*100)+'%'
 return bytes
 }))
 const raw=await new Response(new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
@@ -185,7 +246,7 @@ paint=()=>{const s=18.4*z*Math.min(c.width,c.height);g.viewport(0,0,c.width,c.he
 }else{
 const ctx=c.getContext('2d');paint=()=>ctx.putImageData(new ImageData(render(model,c.width,c.height,a,b,z),c.width,c.height),0,0)}
 new ResizeObserver(()=>{let r=Math.min(devicePixelRatio,2);c.width=Math.round(c.clientWidth*r);c.height=Math.round(c.clientHeight*r);draw()}).observe(c)
-}catch(e){if(!$('aside > a').href){$('aside > a').href=location.href;$('aside > a').removeAttribute('download');$('aside > a').removeAttribute('aria-disabled');$('aside > a').textContent='Retry loading model';$('small').textContent='Download interrupted'}$('.hint span').textContent='Choose a view below';console.error(e)}
+}catch(e){if(!$('aside > a').href){$('aside > a').href=location.href;$('aside > a').removeAttribute('download');$('aside > a').removeAttribute('aria-disabled');$('aside > a').textContent=t('Retry loading model');$('small').textContent=t('Download interrupted')}$('.hint span').textContent=t('Choose a view below');console.error(e)}
 }
 
 }
