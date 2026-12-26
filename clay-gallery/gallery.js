@@ -8,9 +8,9 @@ gallery.push({title:'Red Bird',spin:'bird',prefix:'bird-',photos:['three-quarter
 for(const item of gallery)mount(item)
 function mount(item){
 const bird=item.spin==='bird'
-const hq=item.spin==='third'
-const columns=hq?12:8, frameCount=columns*8
-const photoSrc=i=>item.prefix+i+'.webp'+(hq?'?v=2':'')
+const spinName=item.spin==='third'?'arch':item.spin
+const columns=12, frameCount=columns*8
+const photoSrc=i=>item.prefix+i+'.webp?v=2'
 const angles=bird?[-2.3,-1.42,-.13,1.73]:arched?[-.04,-1.05,-2.71,2.1]:[-.16,-1.34,-2.94,1.79]
 
 const el=document.createElement('article')
@@ -55,18 +55,18 @@ function showPhoto(i){
  Array.from(strip.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',k===photoIndex))
 }
 let position=0,drag=null,loaded=false
-const startFrames=bird?[0,8,56,36,21,15]:arched?[0,84,12,33,56,73]:[0,60,55,43,33,16]
+const startFrames=bird?[0,11,84,61,32,21]:arched?[0,84,12,33,56,73]:[0,0,88,54,43,23]
 const wrap=n=>(Math.round(n)%frameCount+frameCount)%frameCount
 const spin=$('.spin')
 spin.style.backgroundSize=columns*100+'% 800%'
-spin.style.backgroundImage=hq?'url(arch-hq.webp)':'url('+item.spin+'-spin.webp)'
+spin.style.backgroundImage='url('+spinName+'-hq.webp)'
 function turn(n){
  position=wrap(n)
  still.hidden=true
  spin.hidden=false
  spin.style.backgroundPosition=((position%columns)*100/(columns-1))+'% '+(Math.floor(position/columns)*100/7)+'%'
  $('.count').textContent='360° · Drag to rotate'
- Array.from(strip.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',startFrames[k]===position))
+ Array.from(strip.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',startFrames.indexOf(position)===k))
 }
 photos.style.setProperty('--image','url("'+photoSrc(0)+'")')
 photos.onpointerdown=e=>{
