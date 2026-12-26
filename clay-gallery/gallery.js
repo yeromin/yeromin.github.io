@@ -4,6 +4,7 @@ let savedLanguage
 try{savedLanguage=localStorage.getItem('clay-language')}catch{}
 const lang=[urlLanguage,savedLanguage,'en'].find(l=>languages.includes(l))
 const translations={
+'Back to gallery':['Wróć do galerii','До галереї'],
 'Alice’s Clay Gallery':['Figurki Alicji z plasteliny','Пластилінові фігурки Аліси'],
 'Curly Tail':['Zakręcony Ogonek','Кучерявий Хвостик'],
 'Red Bird':['Czerwony Ptaszek','Червона Пташка'],
@@ -58,13 +59,40 @@ function translateLabels(){
   }
  }
 }
-const gallery=[{title:'Curly Tail',spin:'third',age:7,place:'Home',date:'26 December 2026',model:'Curly-Tail-Arched.glb',preview:'pose',size:'24.5 MB',prefix:'arch-',photos:['three-quarter view','front view','left side','rear view','right side','side of the face']}]
+const gallery=[{id:'curly-tail',title:'Curly Tail',spin:'third',age:7,place:'Home',date:'26 December 2026',model:'Curly-Tail-Arched.glb',preview:'pose',size:'24.5 MB',prefix:'arch-',photos:['three-quarter view','front view','left side','rear view','right side','side of the face']}]
 const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
 const button=(name,d,cls='')=>'<button class="'+cls+'" title="'+name+'" aria-label="'+name+'">'+icon(d)+'</button>'
-gallery.push({title:'Red Bird',spin:'bird',prefix:'bird-',photos:['three-quarter view','front view','left side','rear view','right side','face detail'],age:7,place:'Home',date:'26 December 2026',model:'Red-Bird.glb',preview:'rb',size:'4.8 MB'})
-gallery.push({title:'Blue Walker',spin:'blue',prefix:'blue-',photos:['three-quarter view','front view','left side','rear view','right side','face detail'],age:7,place:'Home',date:'26 December 2026'})
+gallery.push({id:'red-bird',title:'Red Bird',spin:'bird',prefix:'bird-',photos:['three-quarter view','front view','left side','rear view','right side','face detail'],age:7,place:'Home',date:'26 December 2026',model:'Red-Bird.glb',preview:'rb',size:'4.8 MB'})
+gallery.push({id:'blue-walker',title:'Blue Walker',spin:'blue',prefix:'blue-',photos:['three-quarter view','front view','left side','rear view','right side','face detail'],age:7,place:'Home',date:'26 December 2026'})
 const main=document.querySelector('main'),layouts=[...document.querySelectorAll('.layout button')]
-for(const item of gallery)mount(item)
+const params=new URLSearchParams(location.search)
+const selected=gallery.find(item=>item.id===params.get('item'))
+function pageLink(id){
+ const url=new URL(location.href)
+ url.hash=''
+ url.searchParams.delete('pose')
+ url.searchParams.set('lang',lang)
+ if(id)url.searchParams.set('item',id)
+ else url.searchParams.delete('item')
+ return url.href
+}
+function refreshLinks(){
+ for(const link of document.querySelectorAll('a[data-item]'))link.href=pageLink(link.dataset.item)
+}
+for(const link of document.querySelectorAll('header nav a')){
+ link.dataset.item=link.hash.slice(1)
+ if(link.dataset.item===selected?.id)link.setAttribute('aria-current','page')
+}
+if(selected){
+ document.title=t(selected.title)+' · '+document.title
+ const back=document.createElement('a')
+ back.className='return-link'
+ back.href=pageLink()+'#'+selected.id
+ back.innerHTML=icon('M20 12H4m6-6-6 6 6 6')+t('Back to gallery')
+ document.querySelector('.layout').replaceWith(back)
+ mount(selected)
+}else for(const item of gallery)mount(item)
+refreshLinks()
 translateLabels()
 function measure(){
  if(!main.classList.contains('grid'))return
@@ -81,11 +109,12 @@ function layout(view,focus){
  if(focus?.matches('article'))url.hash=focus.id
  else url.hash=''
  history.replaceState(null,'',url)
+ refreshLinks()
  measure()
  if(focus?.matches('article')){focus.scrollIntoView();focus.querySelector('.photos').focus({preventScroll:true})}
 }
 layouts.forEach(btn=>btn.onclick=()=>layout(btn.dataset.view))
-if(new URLSearchParams(location.search).get('view')==='grid')layout('grid',document.getElementById(location.hash.slice(1)))
+if(!selected&&params.get('view')==='grid')layout('grid',document.getElementById(location.hash.slice(1)))
 const observer=new ResizeObserver(measure)
 for(const card of main.children)observer.observe(card)
 
@@ -97,7 +126,7 @@ const photoSrc=i=>item.prefix+i+'.webp?v=2'
 const angles=bird?[-2.3,-1.42,-.13,1.73]:[-.04,-1.05,-2.71,2.1]
 
 const el=document.createElement('article')
-el.id=blue?'blue-walker':bird?'red-bird':'curly-tail';el.className='showPhotos '+item.spin;el.innerHTML=`<section><div class="modes" role="group" aria-label="Gallery mode">
+el.id=item.id;el.className='showPhotos '+item.spin;el.innerHTML=`<section><div class="modes" role="group" aria-label="Gallery mode">
 <button aria-pressed="false">${icon('M3 4H21V20H3ZM3 17l6-6 4 4 3-3 5 5M16 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0')}Photos</button>
 <button aria-pressed="true">${icon('M12 2 3 7v10l9 5 9-5V7L12 2M3 7l9 5 9-5M12 12v10')}3D model</button></div>
 <div class="stage"><div class="photos" tabindex="0" role="region" aria-label="Original photos">
@@ -117,13 +146,21 @@ ${button('Expand view','M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5','expand')}
 <a download="${item.model}" aria-disabled="true">${icon('M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5')}Download 3D model</a><small>GLB · ${item.size}</small></aside>`
 el.classList.add('arched')
 main.append(el)
-const details=document.createElement('button')
+if(!selected){
+const heading=el.querySelector('h2')
+const titleLink=document.createElement('a')
+titleLink.dataset.item=item.id
+titleLink.className='item-title'
+titleLink.append(heading.firstChild)
+heading.prepend(titleLink)
+const details=document.createElement('a')
+details.dataset.item=item.id
 details.className='detail'
 details.innerHTML='View details '+icon('M4 12h16m-6-6 6 6-6 6')
 details.setAttribute('aria-label',t('View details')+' · '+t(item.title))
-details.onclick=()=>layout('list',el)
-el.append(details)
-if(blue){el.querySelector('aside a').remove();el.querySelector('small').remove()}
+el.querySelector('section').append(details)
+}
+if(blue){el.querySelector('a[download]').remove();el.querySelector('small').remove()}
 const $=s=>el.querySelector(s),c=$('canvas'),stage=$('.stage'),poster=$('.poster'),thumbs=[...el.querySelectorAll('.views button')]
 let a=angles[0],b=.15,z=1,prev,pending=false,paint
 const photos=$('.photos'),still=$('.still'),strip=$('.film'),modes=[...el.querySelectorAll('.modes button')]
@@ -161,13 +198,19 @@ function turn(n){
 photos.style.setProperty('--image','url("'+photoSrc(0)+'")')
 photos.onpointerdown=e=>{
  if(e.target.closest('button')||e.button!==0)return
- drag={x:e.clientX,idx:position,id:e.pointerId}
+ drag={x:e.clientX,y:e.clientY,idx:position,id:e.pointerId}
  photos.setPointerCapture(e.pointerId)
 }
 photos.onpointermove=e=>{
  if(!drag||drag.id!==e.pointerId)return
+ if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4)drag.moved=true
  const d=Math.round((e.clientX-drag.x)*frameCount/Math.max(300,photos.clientWidth*.85))
  if(wrap(d+drag.idx)!==position)turn(d+drag.idx)
+}
+photos.onpointerup=e=>{
+ if(!drag||drag.id!==e.pointerId)return
+ if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<=4&&main.classList.contains('grid')&&!stage.classList.contains('large'))el.querySelector('.detail').click()
+ drag=null
 }
 photos.onlostpointercapture=()=>drag=null
 $('.back').onclick=()=>turn(position-frameCount/16)
