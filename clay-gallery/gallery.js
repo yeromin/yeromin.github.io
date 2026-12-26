@@ -1,17 +1,14 @@
-const arched=new URLSearchParams(location.search).get('pose')!=='curled'
-const gallery=[{title:'Curly Tail',prefix:'curly-',photos:['three-quarter view','close-up from above','front view','side view','rear view','tail detail'],age:7,place:'Bukowińska, Warsaw',date:'26 December 2026',model:'Curly-Tail.glb',preview:'view',size:'26.1 MB'}]
-if(arched)Object.assign(gallery[0],{model:'Curly-Tail-Arched.glb',preview:'pose',size:'24.5 MB',prefix:'arch-',photos:['three-quarter view','front view','left side','rear view','right side','side of the face']})
+const gallery=[{title:'Curly Tail',spin:'third',age:7,place:'Home',date:'26 December 2026',model:'Curly-Tail-Arched.glb',preview:'pose',size:'24.5 MB',prefix:'arch-',photos:['three-quarter view','front view','left side','rear view','right side','side of the face']}]
 const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
 const button=(name,d,cls='')=>'<button class="'+cls+'" title="'+name+'" aria-label="'+name+'">'+icon(d)+'</button>'
-gallery[0].spin=arched?'third':'high'
-gallery.push({title:'Red Bird',spin:'bird',prefix:'bird-',photos:['three-quarter view','front view','left side','rear view','right side','face detail'],age:7,place:'Bukowińska, Warsaw',date:'26 December 2026',model:'Red-Bird.glb',preview:'rb',size:'4.8 MB'})
+gallery.push({title:'Red Bird',spin:'bird',prefix:'bird-',photos:['three-quarter view','front view','left side','rear view','right side','face detail'],age:7,place:'Home',date:'26 December 2026',model:'Red-Bird.glb',preview:'rb',size:'4.8 MB'})
 for(const item of gallery)mount(item)
 function mount(item){
 const bird=item.spin==='bird'
 const spinName=item.spin==='third'?'arch':item.spin
 const columns=12, frameCount=columns*8
 const photoSrc=i=>item.prefix+i+'.webp?v=2'
-const angles=bird?[-2.3,-1.42,-.13,1.73]:arched?[-.04,-1.05,-2.71,2.1]:[-.16,-1.34,-2.94,1.79]
+const angles=bird?[-2.3,-1.42,-.13,1.73]:[-.04,-1.05,-2.71,2.1]
 
 const el=document.createElement('article')
 el.id=bird?'red-bird':'curly-tail';el.className='showPhotos '+item.spin;el.innerHTML=`<section><div class="modes" role="group" aria-label="Gallery mode">
@@ -28,14 +25,14 @@ ${button('Expand view','M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5','expand')}
 <div class="tools">${button('Reset view','M4 5v6h6M4 11a8 8 0 1 1 2 7')+button('Zoom out','M5 12h14')+button('Zoom in','M5 12h14M12 5v14')}</div></div>
 <div class="views">${['Three-quarter','Front','Side','Back'].map((name,i)=>`<button aria-label="${name} view" aria-pressed="${i===0}"><img alt=""></button>`).join('')}</div><div class="views film"></div></section>
 <aside><span class="tag">Plasticine</span><h2>${item.title}<svg class="line" viewBox="0 0 260 19" preserveAspectRatio="none"><path d="M4 13Q106 -2 256 9M41 15Q129 6 223 13"/></svg></h2>
-<nav class="poses" aria-label="Tail pose"><a href="?pose=arched" aria-current="${arched?'page':'false'}">Arched tail</a><a href="?pose=curled" aria-current="${arched?'false':'page'}">Curled tail</a></nav><dl><div><dt>${icon('M4 6h16v15H4zM8 3v5m8-5v5M4 11h16')}Recorded</dt><dd>${item.date}</dd></div>
+<dl><div><dt>${icon('M4 6h16v15H4zM8 3v5m8-5v5M4 11h16')}Recorded</dt><dd>${item.date}</dd></div>
 <div><dt>${icon('M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0')}Place</dt><dd>${item.place}</dd></div>
 <div><dt>${icon('M4 21V11h16v10M2 21h20M4 15q2 3 4 0 2 3 4 0 2 3 4 0 2 3 4 0M12 11V7m0-3v-2')}Alice’s age</dt><dd>${item.age} years old</dd></div></dl>
 <a download="${item.model}" aria-disabled="true">${icon('M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5')}Download 3D model</a><small>GLB · ${item.size}</small></aside>`
-if(bird)el.querySelector('.poses').remove();el.classList.toggle('arched',bird||arched)
+el.classList.add('arched')
 document.querySelector('main').append(el)
 const $=s=>el.querySelector(s),c=$('canvas'),stage=$('.stage'),poster=$('.poster'),thumbs=[...el.querySelectorAll('.views button')]
-let a=angles[0],b=arched?.15:.18,z=1,prev,pending=false,paint
+let a=angles[0],b=.15,z=1,prev,pending=false,paint
 const photos=$('.photos'),still=$('.still'),strip=$('.film'),modes=[...el.querySelectorAll('.modes button')]
 
 item.photos.forEach((description,i)=>{
@@ -55,11 +52,11 @@ function showPhoto(i){
  Array.from(strip.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',k===photoIndex))
 }
 let position=0,drag=null,loaded=false
-const startFrames=bird?[0,11,84,61,32,21]:arched?[0,84,12,33,56,73]:[0,92,79,49,39,21]
+const startFrames=bird?[0,11,84,61,32,21]:[0,84,12,33,56,73]
 const wrap=n=>(Math.round(n)%frameCount+frameCount)%frameCount
 const spin=$('.spin')
 spin.style.backgroundSize=columns*100+'% 800%'
-spin.style.backgroundImage='url('+spinName+'-hq.webp'+(item.spin==='high'?'?v=2':'')+')'
+spin.style.backgroundImage='url('+spinName+'-hq.webp)'
 function turn(n){
  position=wrap(n)
  still.hidden=true
@@ -102,7 +99,7 @@ turn(0)
 mode(0)
 
 function draw(){if(el.classList.contains("showPhotos"))return;if(!paint||pending)return;pending=true;requestAnimationFrame(()=>{pending=false;paint();poster.hidden=true})}
-function select(i){a=angles[i];b=arched?.15:.18;z=1;poster.src=item.preview+i+'.webp';thumbs.forEach((t,k)=>t.setAttribute('aria-pressed',i===k));draw()}
+function select(i){a=angles[i];b=.15;z=1;poster.src=item.preview+i+'.webp';thumbs.forEach((t,k)=>t.setAttribute('aria-pressed',i===k));draw()}
 thumbs.forEach((t,i)=>t.onclick=()=>select(i))
 function rotate(x,y){a+=x;b-=y;thumbs.forEach(t=>t.setAttribute('aria-pressed',false));draw()}
 function zoom(f){z=Math.max(.5,Math.min(3,z*f));draw()}
@@ -115,22 +112,22 @@ c.onpointermove=e=>{if(prev){rotate((e.clientX-prev.clientX)*.009,(e.clientY-pre
 c.onlostpointercapture=()=>prev=null
 c.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();rotate(({ArrowLeft:-.2,ArrowRight:.2})[e.key]||0,({ArrowUp:-.2,ArrowDown:.2})[e.key]||0)}}
 async function loadModel(){
-const parts=bird?1:arched?5:9
+const parts=bird?1:5
 try{
 const link=$('a[download]'),caption=$('small')
 let done=0
 caption.textContent='Loading 3D model…'
 const chunks=await Promise.all(Array.from({length:parts},async(_,i)=>{
-const response=await fetch(bird?'bird.bin.0':arched?'arched.bin.'+i:item.model+'.part'+i)
+const response=await fetch(bird?'bird.bin.0':'arched.bin.'+i)
 if(!response.ok)throw Error('Model unavailable')
 const bytes=await response.arrayBuffer()
-if(bytes.byteLength!==(bird?2406433:arched?(i===4?370251:3000000):(i===8?2097596:3000000)))throw Error('Incomplete file')
+if(bytes.byteLength!==(bird?2406433:(i===4?370251:3000000)))throw Error('Incomplete file')
 caption.textContent='Loading 3D model · '+Math.round(++done/parts*100)+'%'
 return bytes
 }))
-const raw=(bird||arched)?await new Response(new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():null
-if(raw&&raw.byteLength!==(bird?4836308:24458580))throw Error('Incomplete model')
-const file=new Blob(raw?[raw]:chunks,{type:'model/gltf-binary'})
+const raw=await new Response(new Blob(chunks).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+if(raw.byteLength!==(bird?4836308:24458580))throw Error('Incomplete model')
+const file=new Blob([raw],{type:'model/gltf-binary'})
 link.href=URL.createObjectURL(file)
 link.removeAttribute('aria-disabled')
 caption.textContent='GLB · '+item.size
