@@ -76,6 +76,8 @@ gallery.push(
  {...family,id:'tato',title:'Tato',spin:'tato',prefix:'tato-',starts:[0,12,42,55,66,75]},
  {...family,id:'alisa',title:'Alisa',spin:'alisa',prefix:'alisa-',starts:[0,7,18,46,67,80],material:'Cardboard and plasticine',photos:['front view','three-quarter view','white handle','rear view','pink handle','three-quarter view']}
 )
+const svgNS='http://www.w3.org/2000/svg'
+const definitions=document.querySelector('#photo-clips')
 const main=document.querySelector('main'),layouts=[...document.querySelectorAll('.layout button')]
 const params=new URLSearchParams(location.search)
 const selected=gallery.find(item=>item.id===params.get('item'))
@@ -130,9 +132,26 @@ if(!selected&&params.get('view')==='grid')layout('grid',document.getElementById(
 const observer=new ResizeObserver(measure)
 for(const card of main.children)observer.observe(card)
 
+// Normalized SVG paths keep the recorded pixels and the clip aligned at any size.
+function makeClip(id,w,h){
+ const clip=document.createElementNS(svgNS,'clipPath')
+ clip.id=id
+ clip.setAttribute('clipPathUnits','objectBoundingBox')
+ const path=document.createElementNS(svgNS,'path')
+ path.setAttribute('clip-rule','evenodd')
+ path.setAttribute('transform','scale('+(1/w)+' '+(1/h)+')')
+ clip.append(path)
+ definitions.append(clip)
+ return path
+}
+function outline(parts){
+ return parts.map(coords=>'M'+coords.join(' ')+'Z').join('')
+}
 function mount(item){
 const bird=item.spin==='bird',photoOnly=!item.model
 const spinName=item.spin==='third'?'arch':item.spin
+const shapes=typeof silhouettes==='undefined'?null:silhouettes[spinName]
+const spinPath=shapes&&makeClip('spin-'+spinName,bird?410:640,bird?328:512)
 const columns=12, frameCount=columns*8
 const photoSrc=i=>item.prefix+i+'.webp?v=2'
 const angles=bird?[-2.3,-1.42,-.13,1.73]:[-.04,-1.05,-2.71,2.1]
@@ -184,12 +203,18 @@ item.photos.forEach((description,i)=>{
  btn.setAttribute('aria-label',t('View photo')+' '+(i+1)+', '+t(description))
  btn.innerHTML='<img alt="" src="'+photoSrc(i)+'">'
  btn.onclick=()=>showPhoto(i)
+ if(shapes){
+  const id='still-'+spinName+'-'+i
+  makeClip(id,910,512).setAttribute('d',outline(shapes[frameCount+i]))
+  btn.firstElementChild.style.clipPath='url(#'+id+')'
+ }
  strip.append(btn)
 })
 function showPhoto(i){
  pauseSpin()
  const photoIndex=i;position=startFrames[i];spin.hidden=true;still.hidden=false
  const src=photoSrc(photoIndex)
+ still.style.clipPath=strip.children[i].firstElementChild.style.clipPath
  still.src=src
  still.alt=t(item.title)+', '+t(item.photos[photoIndex])
  photos.style.setProperty('--image','url("'+src+'")')
@@ -200,6 +225,7 @@ let position=0,drag=null,loaded=false
 const startFrames=item.starts??(item.spin==='blue'?[0,94,72,40,27,83]:bird?[0,11,84,61,32,21]:[0,84,12,33,56,73])
 const wrap=n=>(Math.round(n)%frameCount+frameCount)%frameCount
 const spin=$('.spin')
+if(spinPath)spin.style.clipPath='url(#'+spinPath.parentNode.id+')'
 spin.style.backgroundSize=columns*100+'% 800%'
 spin.style.backgroundImage='url('+spinName+'-hq.webp)'
 const playback=$('.play-spin')
@@ -232,6 +258,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseSpin()
 window.addEventListener('pagehide',pauseSpin)
 function turn(n){
  position=wrap(n)
+ if(spinPath)spinPath.setAttribute("d",outline(shapes[position]))
  still.hidden=true
  spin.hidden=false
  spin.style.backgroundPosition=((position%columns)*100/(columns-1))+'% '+(Math.floor(position/columns)*100/7)+'%'

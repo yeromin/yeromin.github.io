@@ -88,9 +88,18 @@ html:not(:lang(en)) .count{font-size:clamp(11px,2.9vw,14px)}
 @media(max-width:780px){header{justify-content:center}header nav{gap:7px 15px}}
 .grid .mama .stage:not(.large){aspect-ratio:1.04}
 .grid .alisa .stage:not(.large){aspect-ratio:1.12}
+
+.photos,.film button,.film button[aria-pressed=true]{background:white}
+.photos:before{display:none}
+.showPhotos .stage:not(.large){outline:1px solid #edeaea}
+.arched .photos .still{width:min(100cqw,177.734375cqh);height:auto;aspect-ratio:910/512;flex:none}
+.arched .film button{border:1px solid #e8e5e1}
+.arched .film button[aria-pressed=true]{border:2px solid #6555df}
+.arched .film button img{width:auto;max-width:none;flex:none;height:95%;border-radius:0;aspect-ratio:910/512;object-fit:fill}
+.showPhotos .photos .spin{width:min(96cqw,calc(125cqh - 73px));margin-bottom:26px}
 </style>
 <header><h1><svg class="logo" viewBox="0 0 60 60"><path fill="#ffca48" stroke="none" d="M30 12C38-7 54 4 47 19C66 17 61 39 48 38C60 55 38 62 32 48C25 68 6 55 14 41C-5 44-3 21 12 23C0 7 22-2 30 12Z"/><path d="M23 23v4m13-4v4M21 33q8 11 18 0" stroke-width="3"/></svg>Alice’s Clay Gallery</h1><nav aria-label="Figures"><a href="#curly-tail">Curly Tail</a><a href="#red-bird">Red Bird</a><a href="#blue-walker">Blue Walker</a><a href="#mama">Mama</a><a href="#tato">Tato</a><a href="#alisa">Alisa</a></nav><div class="languages" role="group" aria-label="Language"><button data-lang="en" lang="en" title="English" aria-label="English">EN</button><button data-lang="pl" lang="pl" title="Polski" aria-label="Polski">PL</button><button data-lang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</button></div></header>
 <div class="layout" role="group" aria-label="Gallery layout">
 <button data-view="list" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v5H4zM4 14h16v5H4z"/></svg>List</button>
 <button data-view="grid" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h7v10H3zM14 3h7v5h-7zM3 17h7v4H3zM14 12h7v9h-7z"/></svg>Masonry</button></div>
-<main></main><script src="raster.js"></script><script src="gallery.js?v=spin13"></script></html>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs id="photo-clips"></defs></svg><main></main><script src="outlines.js"></script><script src="raster.js"></script><script src="gallery.js?v=spin14"></script></html>
