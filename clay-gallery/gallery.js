@@ -2,16 +2,41 @@ const gallery=[{title:'Curly Tail',spin:'third',age:7,place:'Home',date:'26 Dece
 const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
 const button=(name,d,cls='')=>'<button class="'+cls+'" title="'+name+'" aria-label="'+name+'">'+icon(d)+'</button>'
 gallery.push({title:'Red Bird',spin:'bird',prefix:'bird-',photos:['three-quarter view','front view','left side','rear view','right side','face detail'],age:7,place:'Home',date:'26 December 2026',model:'Red-Bird.glb',preview:'rb',size:'4.8 MB'})
+gallery.push({title:'Blue Walker',spin:'blue',prefix:'blue-',photos:['three-quarter view','front view','left side','rear view','right side','face detail'],age:7,place:'Home',date:'26 December 2026'})
+const main=document.querySelector('main'),layouts=[...document.querySelectorAll('.layout button')]
 for(const item of gallery)mount(item)
+function measure(){
+ if(!main.classList.contains('grid'))return
+ for(const card of main.children)card.style.gridRowEnd='span '+Math.ceil(card.getBoundingClientRect().height+24)
+}
+function layout(view,focus){
+ if(view==='grid')for(const card of main.children)card.querySelector('.modes button').click()
+ main.classList.toggle('grid',view==='grid')
+ layouts.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.view===view))
+ const url=new URL(location.href)
+ if(view==='grid')url.searchParams.set('view','grid')
+ else url.searchParams.delete('view')
+ url.searchParams.delete('pose')
+ if(focus?.matches('article'))url.hash=focus.id
+ else url.hash=''
+ history.replaceState(null,'',url)
+ measure()
+ if(focus?.matches('article')){focus.scrollIntoView();focus.querySelector('.photos').focus({preventScroll:true})}
+}
+layouts.forEach(btn=>btn.onclick=()=>layout(btn.dataset.view))
+if(new URLSearchParams(location.search).get('view')==='grid')layout('grid',document.getElementById(location.hash.slice(1)))
+const observer=new ResizeObserver(measure)
+for(const card of main.children)observer.observe(card)
+
 function mount(item){
-const bird=item.spin==='bird'
+const bird=item.spin==='bird',blue=item.spin==='blue'
 const spinName=item.spin==='third'?'arch':item.spin
 const columns=12, frameCount=columns*8
 const photoSrc=i=>item.prefix+i+'.webp?v=2'
 const angles=bird?[-2.3,-1.42,-.13,1.73]:[-.04,-1.05,-2.71,2.1]
 
 const el=document.createElement('article')
-el.id=bird?'red-bird':'curly-tail';el.className='showPhotos '+item.spin;el.innerHTML=`<section><div class="modes" role="group" aria-label="Gallery mode">
+el.id=blue?'blue-walker':bird?'red-bird':'curly-tail';el.className='showPhotos '+item.spin;el.innerHTML=`<section><div class="modes" role="group" aria-label="Gallery mode">
 <button aria-pressed="false">${icon('M3 4H21V20H3ZM3 17l6-6 4 4 3-3 5 5M16 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0')}Photos</button>
 <button aria-pressed="true">${icon('M12 2 3 7v10l9 5 9-5V7L12 2M3 7l9 5 9-5M12 12v10')}3D model</button></div>
 <div class="stage"><div class="photos" tabindex="0" role="region" aria-label="Original photos">
@@ -30,7 +55,14 @@ ${button('Expand view','M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5','expand')}
 <div><dt>${icon('M4 21V11h16v10M2 21h20M4 15q2 3 4 0 2 3 4 0 2 3 4 0 2 3 4 0M12 11V7m0-3v-2')}Alice’s age</dt><dd>${item.age} years old</dd></div></dl>
 <a download="${item.model}" aria-disabled="true">${icon('M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5')}Download 3D model</a><small>GLB · ${item.size}</small></aside>`
 el.classList.add('arched')
-document.querySelector('main').append(el)
+main.append(el)
+const details=document.createElement('button')
+details.className='detail'
+details.innerHTML='View details '+icon('M4 12h16m-6-6 6 6-6 6')
+details.setAttribute('aria-label','View '+item.title+' details')
+details.onclick=()=>layout('list',el)
+el.append(details)
+if(blue){el.querySelector('aside a').remove();el.querySelector('small').remove()}
 const $=s=>el.querySelector(s),c=$('canvas'),stage=$('.stage'),poster=$('.poster'),thumbs=[...el.querySelectorAll('.views button')]
 let a=angles[0],b=.15,z=1,prev,pending=false,paint
 const photos=$('.photos'),still=$('.still'),strip=$('.film'),modes=[...el.querySelectorAll('.modes button')]
@@ -52,7 +84,7 @@ function showPhoto(i){
  Array.from(strip.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',k===photoIndex))
 }
 let position=0,drag=null,loaded=false
-const startFrames=bird?[0,11,84,61,32,21]:[0,84,12,33,56,73]
+const startFrames=blue?[0,94,72,40,27,83]:bird?[0,11,84,61,32,21]:[0,84,12,33,56,73]
 const wrap=n=>(Math.round(n)%frameCount+frameCount)%frameCount
 const spin=$('.spin')
 spin.style.backgroundSize=columns*100+'% 800%'
@@ -83,6 +115,7 @@ photos.onkeydown=e=>{
  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();turn(position+(e.key==='ArrowRight'?1:-1))}
 }
 function mode(k){
+ if(k===1&&blue)return
  el.classList.toggle('showPhotos',k===0)
  modes.forEach((m,i)=>m.setAttribute('aria-pressed',i===k))
  if(k===1){

@@ -36,6 +36,31 @@ article+article{padding-top:40px;border-top:1px solid #e8e5e1}
 .bird .film img{object-fit:cover}
 header nav{display:flex;gap:16px}header nav a{padding:7px 0;color:#594cc8;font-size:15px;background:transparent}header nav a:hover{background:none;text-decoration:underline}
 @media(max-width:700px){header{flex-wrap:wrap;gap:10px}header nav{width:100%;justify-content:center}header h1{margin:auto}.showPhotos .stage:not(.large){height:77vw}.count{bottom:6px;font-size:13px}}
+
+.layout{display:flex;width:fit-content;margin:22px auto 0;background:#efedf8;border-radius:25px;padding:4px}
+.layout button{width:auto;padding:0 20px;gap:8px;font-size:15px;height:38px;border-radius:23px;background:transparent;font-weight:650;color:#575373}
+.layout [aria-pressed=true]{background:white;color:#5444c8;box-shadow:0 2px 6px #30226f1c}
+.layout svg{width:18px}
+.blue .modes,.blue aside :is(a,small){display:none}
+main.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1px;column-gap:24px;align-items:start;margin:28px auto 60px}
+.grid article{display:flex;flex-direction:column;margin:0;padding:14px;gap:0;background:#fff;border:1px solid #e8e5e1;border-radius:28px;box-shadow:0 6px 24px #30226f08;min-width:0}
+.grid aside{order:-1;padding:3px 6px 14px;margin:0;width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.grid h2{font-size:clamp(23px,3vw,34px);letter-spacing:-.7px;margin:0}
+.grid :is(.line,.tag,dt,small,.views,.modes,.hint),.grid aside a{display:none}
+.grid dl,.grid dl div{display:flex;gap:6px;border:0;padding:0;margin:0}
+.grid dd{font-size:13px;font-weight:500;white-space:nowrap;color:#65657b}
+.grid dl div+div:before{content:'·';color:#999}
+.grid .stage:not(.large){height:auto;aspect-ratio:5/4;border-radius:18px}
+.grid .bird .stage:not(.large){aspect-ratio:1.55}
+.grid .blue .stage:not(.large){aspect-ratio:1.18}
+.grid .count{font-size:12px;bottom:8px}
+.grid article .detail{display:flex;margin:12px auto 0;width:auto;height:32px;font-size:14px;color:#5649bf;font-weight:650;gap:6px;padding:0 14px;border-radius:16px}
+.detail{display:none}
+@media(max-width:780px){main.grid{grid-template-columns:1fr;width:min(94%,560px)}.grid aside{align-items:flex-start;flex-direction:column}header{flex-wrap:wrap;justify-content:center;gap:12px}header nav a{font-size:14px}}
+.blue .photos button{top:68%}.blue .spin{width:min(100cqw,calc(125cqh - 55px));margin-bottom:40px}.blue .count{bottom:8px}
 </style>
-<header><h1><svg class="logo" viewBox="0 0 60 60"><path fill="#ffca48" stroke="none" d="M30 12C38-7 54 4 47 19C66 17 61 39 48 38C60 55 38 62 32 48C25 68 6 55 14 41C-5 44-3 21 12 23C0 7 22-2 30 12Z"/><path d="M23 23v4m13-4v4M21 33q8 11 18 0" stroke-width="3"/></svg>Alice’s Clay Gallery</h1><nav aria-label="Figures"><a href="#curly-tail">Curly Tail</a><a href="#red-bird">Red Bird</a></nav></header>
-<main></main><script src="raster.js"></script><script src="gallery.js?v=spin8"></script></html>
+<header><h1><svg class="logo" viewBox="0 0 60 60"><path fill="#ffca48" stroke="none" d="M30 12C38-7 54 4 47 19C66 17 61 39 48 38C60 55 38 62 32 48C25 68 6 55 14 41C-5 44-3 21 12 23C0 7 22-2 30 12Z"/><path d="M23 23v4m13-4v4M21 33q8 11 18 0" stroke-width="3"/></svg>Alice’s Clay Gallery</h1><nav aria-label="Figures"><a href="#curly-tail">Curly Tail</a><a href="#red-bird">Red Bird</a><a href="#blue-walker">Blue Walker</a></nav></header>
+<div class="layout" role="group" aria-label="Gallery layout">
+<button data-view="list" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v5H4zM4 14h16v5H4z"/></svg>List</button>
+<button data-view="grid" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h7v10H3zM14 3h7v5h-7zM3 17h7v4H3zM14 12h7v9h-7z"/></svg>Masonry</button></div>
+<main></main><script src="raster.js"></script><script src="gallery.js?v=spin9"></script></html>
