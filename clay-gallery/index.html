@@ -89,9 +89,24 @@ html:not(:lang(en)) .count{font-size:clamp(11px,2.9vw,14px)}
 .grid .blue .stage:not(.large){aspect-ratio:1.04}
 .grid .alisa .stage:not(.large){aspect-ratio:1.12}
 
+header nav{flex-wrap:wrap}
+.photos:before{display:none}
+.photos{background:#24232a}
+main article.showPhotos .stage:not(.large){height:auto;aspect-ratio:640/360}
+main article.showPhotos.portrait .stage:not(.large){aspect-ratio:360/640;max-height:76vh;margin:auto}
+.showPhotos .photos .spin{width:min(100cqw,177.77778cqh);aspect-ratio:640/360;margin:0}
+.portrait .photos .spin{width:min(100cqw,56.25cqh);aspect-ratio:360/640}
+.film button{padding:0;display:block;position:relative;background:#24232a}
+.film button span{display:block;width:100%;aspect-ratio:640/360;background-repeat:no-repeat}
+.portrait .film button span{aspect-ratio:360/640}
+.showPhotos .film button{height:auto;aspect-ratio:640/360}
+.portrait.showPhotos .film button{aspect-ratio:360/640}
+.film button[aria-pressed=true]{outline:3px solid #6651dd;outline-offset:2px}
+.showPhotos aside{margin-top:0}
+@media(max-width:600px){.count{font-size:11px;padding:4px 8px;bottom:5px}}
 </style>
-<header><h1><svg class="logo" viewBox="0 0 60 60"><path fill="#ffca48" stroke="none" d="M30 12C38-7 54 4 47 19C66 17 61 39 48 38C60 55 38 62 32 48C25 68 6 55 14 41C-5 44-3 21 12 23C0 7 22-2 30 12Z"/><path d="M23 23v4m13-4v4M21 33q8 11 18 0" stroke-width="3"/></svg>Alice’s Clay Gallery</h1><nav aria-label="Figures"><a href="#curly-tail">Curly Tail</a><a href="#red-bird">Red Bird</a><a href="#mama">Mama</a><a href="#tato">Papa</a><a href="#alisa">Alisa</a><a href="#two-handles">Two Handles</a></nav><div class="languages" role="group" aria-label="Language"><button data-lang="en" lang="en" title="English" aria-label="English">EN</button><button data-lang="pl" lang="pl" title="Polski" aria-label="Polski">PL</button><button data-lang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</button></div></header>
+<header><h1><svg class="logo" viewBox="0 0 60 60"><path fill="#ffca48" stroke="none" d="M30 12C38-7 54 4 47 19C66 17 61 39 48 38C60 55 38 62 32 48C25 68 6 55 14 41C-5 44-3 21 12 23C0 7 22-2 30 12Z"/><path d="M23 23v4m13-4v4M21 33q8 11 18 0" stroke-width="3"/></svg>Alice’s Clay Gallery</h1><nav aria-label="Figures"><a href="#curly-tail">Curly Tail</a><a href="#red-bird">Red Bird</a><a href="#mama">Mama</a><a href="#tato">Papa</a><a href="#alisa">Alisa</a><a href="#two-handles">Two Handles</a><a href="#spots">Spots</a></nav><div class="languages" role="group" aria-label="Language"><button data-lang="en" lang="en" title="English" aria-label="English">EN</button><button data-lang="pl" lang="pl" title="Polski" aria-label="Polski">PL</button><button data-lang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</button></div></header>
 <div class="layout" role="group" aria-label="Gallery layout">
 <button data-view="list" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v5H4zM4 14h16v5H4z"/></svg>List</button>
 <button data-view="grid" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h7v10H3zM14 3h7v5h-7zM3 17h7v4H3zM14 12h7v9h-7z"/></svg>Masonry</button></div>
-<main></main><script src="raster.js"></script><script src="gallery.js?v=spin17"></script></html>
+<main></main><script src="gallery.js?v=stills19"></script></html>
