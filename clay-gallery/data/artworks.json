@@ -776,5 +776,143 @@
       "sheetPrefix": "smooth/tiny-penguin",
       "preview": "smooth/tiny-penguin-thumbs.webp"
     }
+  },
+  {
+    "id": "waving-penguin",
+    "title": {
+      "en": "Waving Penguin",
+      "pl": "Machający pingwin",
+      "uk": "Пінгвін вітається"
+    },
+    "date": "2026-12-27",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "360",
+    "rotation": {
+      "width": 420,
+      "height": 360,
+      "count": 180,
+      "columns": 6,
+      "perSheet": 30,
+      "duration": 6000,
+      "sheetPrefix": "smooth/waving-penguin",
+      "preview": "smooth/waving-penguin-thumbs.webp"
+    }
+  },
+  {
+    "id": "bumblebee",
+    "title": {
+      "en": "Bumblebee",
+      "pl": "Trzmiel",
+      "uk": "Джміль"
+    },
+    "date": "2026-12-27",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "360",
+    "rotation": {
+      "width": 420,
+      "height": 360,
+      "count": 108,
+      "columns": 6,
+      "perSheet": 18,
+      "duration": 4000,
+      "sheetPrefix": "smooth/bumblebee",
+      "preview": "smooth/bumblebee-thumbs.webp"
+    }
+  },
+  {
+    "id": "three-bowls",
+    "title": {
+      "en": "Three Bowls",
+      "pl": "Trzy miseczki",
+      "uk": "Три мисочки"
+    },
+    "date": "2026-12-27",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "360",
+    "rotation": {
+      "width": 910,
+      "height": 512,
+      "count": 180,
+      "columns": 6,
+      "perSheet": 30,
+      "duration": 6000,
+      "sheetPrefix": "smooth/three-bowls",
+      "preview": "smooth/three-bowls-thumbs.webp"
+    }
+  },
+  {
+    "id": "purple-peaks",
+    "title": {
+      "en": "Purple Peaks",
+      "pl": "Fioletowe szczyty",
+      "uk": "Фіолетові вершини"
+    },
+    "date": "2026-12-27",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "360",
+    "rotation": {
+      "width": 910,
+      "height": 512,
+      "count": 180,
+      "columns": 6,
+      "perSheet": 30,
+      "duration": 6000,
+      "sheetPrefix": "smooth/purple-peaks",
+      "preview": "smooth/purple-peaks-thumbs.webp"
+    }
+  },
+  {
+    "id": "red-snail",
+    "title": {
+      "en": "Red Snail",
+      "pl": "Czerwony ślimak",
+      "uk": "Червоний равлик"
+    },
+    "date": "2026-12-27",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "360",
+    "rotation": {
+      "width": 672,
+      "height": 392,
+      "count": 180,
+      "columns": 6,
+      "perSheet": 30,
+      "duration": 6000,
+      "sheetPrefix": "smooth/red-snail",
+      "preview": "smooth/red-snail-thumbs.webp"
+    }
+  },
+  {
+    "id": "blue-cat",
+    "title": {
+      "en": "Blue Cat",
+      "pl": "Niebieski kot",
+      "uk": "Синій котик"
+    },
+    "date": "2026-12-27",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "360",
+    "rotation": {
+      "width": 420,
+      "height": 360,
+      "count": 120,
+      "columns": 6,
+      "perSheet": 30,
+      "duration": 4000,
+      "sheetPrefix": "smooth/blue-cat",
+      "preview": "smooth/blue-cat-thumbs.webp"
+    }
   }
 ]
