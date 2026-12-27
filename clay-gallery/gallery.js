@@ -4,7 +4,7 @@ let savedLanguage
 try{savedLanguage=localStorage.getItem('clay-language')}catch{}
 const lang=[urlLanguage,savedLanguage,'en'].find(l=>languages.includes(l))
 const translations={
-'Mama':['Mama','Мама'],'Tato':['Tato','Тато'],'Alisa':['Alisa','Аліса'],
+'Mama':['Mama','Мама'],'Papa':['Tata','Тато'],'Two Handles':['Dwa uchwyty','Дві ручки'],'Alisa':['Alisa','Аліса'],
 'Cardboard and plasticine':['Tektura i plastelina','Картон і пластилін'],
 'white handle':['biały uchwyt','біла ручка'],'pink handle':['różowy uchwyt','рожева ручка'],
 'Rotate':['Obracaj','Обертати'],'Pause':['Pauza','Пауза'],
@@ -69,17 +69,18 @@ const gallery=[{id:'curly-tail',title:'Curly Tail',spin:'third',age:7,place:'Hom
 const icon=d=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
 const button=(name,d,cls='')=>'<button class="'+cls+'" title="'+name+'" aria-label="'+name+'">'+icon(d)+'</button>'
 gallery.push({id:'red-bird',title:'Red Bird',spin:'bird',prefix:'bird-',photos:['three-quarter view','front view','left side','rear view','right side','face detail'],age:7,place:'Home',date:'26 December 2026',model:'Red-Bird.glb',preview:'rb',size:'4.8 MB'})
-gallery.push({id:'blue-walker',title:'Blue Walker',spin:'blue',prefix:'blue-',photos:['three-quarter view','front view','left side','rear view','right side','face detail'],age:7,place:'Home',date:'26 December 2026'})
 const family={age:7,place:'Home',date:'26 December 2026',photos:['three-quarter view','front view','left side','three-quarter view','rear view','right side']}
 gallery.push(
- {...family,id:'mama',title:'Mama',spin:'mama',prefix:'mama-',starts:[0,10,32,45,63,81]},
- {...family,id:'tato',title:'Tato',spin:'tato',prefix:'tato-',starts:[0,12,42,55,66,75]},
- {...family,id:'alisa',title:'Alisa',spin:'alisa',prefix:'alisa-',starts:[0,7,18,46,67,80],material:'Cardboard and plasticine',photos:['front view','three-quarter view','white handle','rear view','pink handle','three-quarter view']}
+ {...family,id:'mama',title:'Mama',spin:'blue',prefix:'blue-',photos:['three-quarter view','front view','left side','rear view','right side','face detail']},
+ {...family,id:'tato',title:'Papa',spin:'cobalt',prefix:'cobalt-',starts:[0,12,24,46,70,83],photos:['front view','three-quarter view','left side','rear view','right side','three-quarter view']},
+ {...family,id:'alisa',title:'Alisa',spin:'tato',prefix:'tato-',starts:[0,12,42,55,66,75]},
+ {...family,id:'two-handles',title:'Two Handles',spin:'alisa',prefix:'alisa-',starts:[0,7,18,46,67,80],material:'Cardboard and plasticine',photos:['front view','three-quarter view','white handle','rear view','pink handle','three-quarter view']}
 )
 const svgNS='http://www.w3.org/2000/svg'
 const definitions=document.querySelector('#photo-clips')
 const main=document.querySelector('main'),layouts=[...document.querySelectorAll('.layout button')]
 const params=new URLSearchParams(location.search)
+if(params.get('item')==='blue-walker')params.set('item','mama')
 const selected=gallery.find(item=>item.id===params.get('item'))
 function pageLink(id){
  const url=new URL(location.href)
