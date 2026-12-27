@@ -44,6 +44,40 @@ const button=(name,d,cls='')=>'<button class="'+cls+'" title="'+name+'" aria-lab
 
 const main=document.querySelector('main'),layouts=[...document.querySelectorAll('.layout button')]
 const params=new URLSearchParams(location.search)
+let order=params.get('sort')
+if(!['oldest','newest'].includes(order)){
+ try{order=localStorage.getItem('clay-order')}catch{}
+ order=order==='oldest'?'oldest':'newest'
+}
+const initialOrder=order
+gallery.sort((a,b)=>Date.parse(a.date)-Date.parse(b.date))
+if(order==='newest')gallery.reverse()
+function applyOrder(){
+ if(order===initialOrder)return
+ const url=new URL(location.href)
+ url.searchParams.set('sort',order)
+ url.searchParams.delete('page')
+ url.hash=''
+ location.assign(url)
+}
+function addOrderControl(parent,inCatalog){
+ const select=document.createElement('select')
+ select.className='order'
+ select.setAttribute('aria-label',t('Sort by date'))
+ select.add(new Option(t('Newest first'),'newest'))
+ select.add(new Option(t('Oldest first'),'oldest'))
+ select.value=order
+ select.onchange=()=>{
+  order=select.value
+  try{localStorage.setItem('clay-order',order)}catch{}
+  if(inCatalog){
+   catalogItems.reverse()
+   renderCatalog()
+   catalogResults.scrollTop=0
+  }else applyOrder()
+ }
+ parent.append(select)
+}
 if(params.get('item')==='blue-walker')params.set('item','mama')
 const selected=gallery.find(item=>item.id===params.get('item'))
 function pageLink(id){
@@ -51,6 +85,7 @@ function pageLink(id){
  url.hash=''
  url.searchParams.delete('pose')
  url.searchParams.set('lang',lang)
+ url.searchParams.set('sort',order)
  if(id)url.searchParams.set('item',id)
  else url.searchParams.delete('item')
  return url.href
@@ -74,7 +109,9 @@ catalogClose.setAttribute('aria-label',t('Close catalog'))
 catalogClose.title=t('Close catalog')
 catalog.querySelector('.catalog-title').textContent=t('Artwork index')
 const normalizeSearch=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ł/g,'l').trim()
-const catalogItems=gallery.slice().reverse().sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0))
+const catalogItems=gallery.slice()
+addOrderControl(catalog.querySelector('.catalog-tools'),true)
+if(!selected)addOrderControl(document.querySelector('.gallery-tools'),false)
 function renderCatalog(){
  const words=normalizeSearch(catalogSearch.value).split(/\s+/).filter(Boolean)
  const matches=catalogItems.filter(item=>{
@@ -109,7 +146,7 @@ catalogButton.addEventListener('click',()=>{
 })
 catalogClose.addEventListener('click',()=>catalog.close())
 catalog.addEventListener('click',e=>{if(e.target===catalog){const rect=catalog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)catalog.close()}})
-catalog.addEventListener('close',()=>{document.body.classList.remove('catalog-open');catalogButton.focus({preventScroll:true})})
+catalog.addEventListener('close',()=>{document.body.classList.remove('catalog-open');catalogButton.focus({preventScroll:true});applyOrder()})
 catalogSearch.addEventListener('input',renderCatalog)
 const PAGE_SIZE=36
 const pages=Math.max(1,Math.ceil(gallery.length/PAGE_SIZE))
@@ -122,7 +159,7 @@ function renderPagination(){
  function paginationLink(page,label,arrow){
   const element=document.createElement(page<1||page>pages?'span':'a');element.className='pagination-step'
   element.textContent=label;element.setAttribute('aria-label',label)
-  if(element.tagName==='A'){const url=new URL(location.href);url.hash='';url.searchParams.delete('item');if(page===1)url.searchParams.delete('page');else url.searchParams.set('page',page);element.href=url.href}
+  if(element.tagName==='A'){const url=new URL(location.href);url.hash='';url.searchParams.set('sort',order);url.searchParams.delete('item');if(page===1)url.searchParams.delete('page');else url.searchParams.set('page',page);element.href=url.href}
   else element.setAttribute('aria-disabled','true')
   element.insertAdjacentHTML(arrow==='left'?'afterbegin':'beforeend',icon(arrow==='left'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'))
   return element
@@ -137,7 +174,7 @@ if(selected){
  back.className='return-link'
  back.href=pageLink()+'#'+selected.id
  back.innerHTML=icon('M20 12H4m6-6-6 6 6 6')+t('Back to gallery')
- document.querySelector('.layout').replaceWith(back)
+ document.querySelector('.gallery-tools').replaceWith(back)
  mount(selected)
 }else{for(const item of gallery.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE))mount(item);renderPagination()}
 refreshLinks()

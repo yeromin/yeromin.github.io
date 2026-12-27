@@ -266,5 +266,17 @@
   "Choose a view below": [
     "Wybierz widok poniżej",
     "Виберіть ракурс нижче"
+  ],
+  "Newest first": [
+    "Od najnowszych",
+    "Спочатку нові"
+  ],
+  "Oldest first": [
+    "Od najstarszych",
+    "Спочатку старі"
+  ],
+  "Sort by date": [
+    "Sortuj według daty",
+    "Сортувати за датою"
   ]
 }
