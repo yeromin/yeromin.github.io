@@ -72,7 +72,7 @@ gallery.push({id:'red-bird',title:'Red Bird',spin:'bird',prefix:'bird-',photos:[
 const family={age:7,place:'Home',date:'26 December 2026',photos:['three-quarter view','front view','left side','three-quarter view','rear view','right side']}
 gallery.push(
  {...family,id:'mama',title:'Mama',spin:'blue',prefix:'blue-',photos:['three-quarter view','front view','left side','rear view','right side','face detail']},
- {...family,id:'tato',title:'Papa',spin:'cobalt',prefix:'cobalt-',starts:[0,12,24,46,70,83],photos:['front view','three-quarter view','left side','rear view','right side','three-quarter view']},
+ {...family,id:'tato',title:'Papa',spin:'cobalt',prefix:'cobalt-original-',starts:[0,12,24,46,70,83],photos:['front view','three-quarter view','left side','rear view','right side','three-quarter view']},
  {...family,id:'alisa',title:'Alisa',spin:'tato',prefix:'tato-',starts:[0,12,42,55,66,75]},
  {...family,id:'two-handles',title:'Two Handles',spin:'alisa',prefix:'alisa-',starts:[0,7,18,46,67,80],material:'Cardboard and plasticine',photos:['front view','three-quarter view','white handle','rear view','pink handle','three-quarter view']}
 )
@@ -134,9 +134,9 @@ for(const card of main.children)observer.observe(card)
 
 function mount(item){
 const bird=item.spin==='bird',photoOnly=!item.model
-const spinName=item.spin==='third'?'arch':item.spin
+const spinName=item.spin==='third'?'arch':item.spin==='cobalt'?'cobalt-original':item.spin
 const columns=12, frameCount=columns*8
-const photoSrc=i=>item.prefix+'light-'+i+'.webp?v=2'
+const photoSrc=i=>item.prefix+i+'.webp?v=2'
 const angles=bird?[-2.3,-1.42,-.13,1.73]:[-.04,-1.05,-2.71,2.1]
 
 const el=document.createElement('article')
@@ -204,7 +204,7 @@ const startFrames=item.starts??(item.spin==='blue'?[0,94,72,40,27,83]:bird?[0,11
 const wrap=n=>(Math.round(n)%frameCount+frameCount)%frameCount
 const spin=$('.spin')
 spin.style.backgroundSize=columns*100+'% 800%'
-spin.style.backgroundImage='url('+spinName+'-light-hq.webp)'
+spin.style.backgroundImage='url('+spinName+'-hq.webp)'
 const playback=$('.play-spin')
 let timer=null
 function playbackLabel(){
