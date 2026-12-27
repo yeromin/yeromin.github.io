@@ -5,7 +5,7 @@ try{savedLanguage=localStorage.getItem('clay-language')}catch{}
 const lang=[urlLanguage,savedLanguage,'en'].find(l=>languages.includes(l))
 const translations={
 "Yellow Twist":["Żółty skręt","Жовтий завиток"],
-"Blue Infinity":["Niebieska nieskończoność","Синя нескінченність"],
+"Blue Infinity":["Niebieska ósemka","Синя вісімка"],
 "Sun and Drawing":["Słońce i rysunek","Сонечко й малюнок"],
 "Blue and Yellow":["Niebieski i żółty","Синій і жовтий"],
 "Yellow Boat":["Żółta łódka","Жовтий човник"],
