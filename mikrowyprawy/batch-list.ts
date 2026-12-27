@@ -1,4 +1,4 @@
-export function createBatchRenderer(list, batchSize, createItem) {
+export function createBatchRenderer<T>(list: HTMLElement, batchSize: number, createItem: (item: T) => Node): (items: T[]) => void {
   if (typeof IntersectionObserver !== "function") {
     return items => list.replaceChildren(...items.map(createItem));
   }
@@ -9,7 +9,7 @@ export function createBatchRenderer(list, batchSize, createItem) {
   end.setAttribute("aria-hidden", "true");
   list.after(end);
 
-  let items = [];
+  let items: T[] = [];
   const observer = new IntersectionObserver(entries => {
     if (entries.some(entry => entry.isIntersecting)) appendBatch();
   }, { rootMargin: "0px 0px 360px 0px" });

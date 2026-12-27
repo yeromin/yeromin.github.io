@@ -7,11 +7,8 @@
   <meta name="theme-color" content="#ffffff">
   <title data-i18n="homeTitle">Warsaw projects · yeromin</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=11">
-  <script type="module">
-    import { wireLanguageSwitch } from "./assets/i18n.js?v=7";
-    wireLanguageSwitch();
-  </script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script type="module" src="./assets/home.ts"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -25,6 +22,7 @@
       </nav>
       <select id="site-language" class="language-select" aria-label="Language" data-i18n-aria-label="language" hidden>
         <option value="en" lang="en">English</option>
+        <option value="pl" lang="pl">Polski</option>
         <option value="uk" lang="uk">Українська</option>
       </select>
     </div>
@@ -62,7 +60,7 @@
 
   <footer class="site-footer shell">
     <span>yeromin</span>
-    <a href="https://github.com/yeromin">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="https://github.com/yeromin">GitHub</a>
   </footer>
 </body>
 </html>

@@ -1,9 +1,23 @@
-import { normalize } from "./catalog.js?v=7";
-import { language } from "../assets/i18n.js?v=7";
+import { fetchData, normalize } from "./catalog.ts";
+import { language, t, type Language } from "../assets/i18n.ts";
 
-const countryNames = new Intl.DisplayNames(["en"], { type: "region" });
-const ukrainianCountries = new Intl.DisplayNames(["uk"], { type: "region" });
-const ukrainianNames = {
+import type { Pin } from "./model.ts";
+
+const countryNames = {
+  en: new Intl.DisplayNames("en", { type: "region", fallback: "none" }),
+  pl: new Intl.DisplayNames("pl", { type: "region", fallback: "none" }),
+  uk: new Intl.DisplayNames("uk", { type: "region", fallback: "none" }),
+};
+
+type CityRow = [name: string, country: string, region: string, latitude: number, longitude: number, aliases?: string[]];
+
+export interface City {
+  name: string;
+  label: string;
+  displayLabel: string;
+  pin: Pin;
+}
+const ukrainianNames: Record<string, Record<string, string>> = {
   PL: {
     "Białystok": "Білосток", "Bydgoszcz": "Бидгощ", "Częstochowa": "Ченстохова",
     "Gdańsk": "Гданськ", "Gdynia": "Гдиня", "Katowice": "Катовіце", "Kielce": "Кельці",
@@ -27,55 +41,56 @@ const ukrainianNames = {
   UA: { Kyiv: "Київ", Lviv: "Львів", Odesa: "Одеса", Kharkiv: "Харків", Dnipro: "Дніпро" },
 };
 
-let cityData;
+let cityData: Promise<CityRow[]> | undefined;
 
-function cityKey(value) {
+function cityKey(value: string) {
   return normalize(value).replace(/[^\p{L}\p{N}]/gu, "");
 }
 
 function loadCities() {
-  cityData ??= fetch(new URL("./data/cities.json", import.meta.url)).then(response => {
-    if (!response.ok) throw new Error("Unable to load cities");
-    return response.json();
-  }).catch(error => {
+  cityData ??= fetchData<CityRow[]>("cities.json").catch(error => {
     cityData = undefined;
     throw error;
   });
   return cityData;
 }
 
-export async function findCities(query) {
+export async function findCities(query: string): Promise<City[]> {
   const [searchName, ...qualifiers] = query.split(",").map(cityKey);
   if (!searchName) return [];
 
-  const matches = [];
+  const matches: City[] = [];
   for (const [name, code, region, lat, lon, aliases = []] of await loadCities()) {
     const ukrainianName = ukrainianNames[code]?.[name];
     if (![name, ukrainianName, ...aliases].some(alias => alias && cityKey(alias) === searchName)) continue;
 
-    const country = countryNames.of(code);
-    const ukrainianCountry = ukrainianCountries.of(code);
-    const areaKeys = [...region.split(","), code, ...country.split(","), ...ukrainianCountry.split(",")].map(cityKey);
+    const country = countryName(code, "en") ?? code;
+    const localizedCountries = Object.keys(countryNames).map(locale => countryName(code, locale as Language) ?? code);
+    const areaKeys = [region, code, ...localizedCountries].flatMap(value => value.split(",")).map(cityKey);
     if (!qualifiers.every(qualifier => !qualifier || areaKeys.includes(qualifier))) continue;
 
     const label = [name, region, country].filter(Boolean).join(", ");
-    const displayLabel = language === "uk"
-      ? [ukrainianName ?? name, region, ukrainianCountry].filter(Boolean).join(", ")
-      : label;
+    const displayName = language === "uk" ? ukrainianName ?? name : name;
+    const displayLabel = [displayName, region, countryName(code, language) ?? code].filter(Boolean).join(", ");
     matches.push({ name, label, displayLabel, pin: [lat, lon] });
   }
   return matches;
 }
 
-export function cityNameForDisplay(city, name) {
-  if (language === "en") return name;
+export function cityNameForDisplay(city: string, name: string) {
+  if (language !== "uk") return name;
   const country = city.split(", ").at(-1);
   for (const [code, names] of Object.entries(ukrainianNames)) {
-    if (countryNames.of(code) === country) return names[name] ?? name;
+    if (countryName(code, "en") === country) return names[name] ?? name;
   }
   return name;
 }
 
-export function countryLabel(code) {
-  return (language === "uk" ? ukrainianCountries : countryNames).of(code);
+export function countryName(code: string | undefined, locale: Language) {
+  if (!code || !/^[A-Z]{2}$/u.test(code)) return undefined;
+  return countryNames[locale].of(code);
+}
+
+export function countryLabel(code: string | undefined) {
+  return countryName(code, language) ?? t("unavailable");
 }
