@@ -190,7 +190,7 @@ function sheet(k){
    startFrames.forEach((f,i)=>{if(Math.floor(f/perSheet)===k)drawFrame(thumbs[i],f,src)})
   }
   src.onerror=()=>cache.delete(k)
-  src.src='smooth/'+(item.id==='two-handles'?'handles':item.id)+k+'.webp'
+  src.src='smooth/'+(item.id==='two-handles'?'handles-half':item.id)+k+'.webp'
  }
  return cache.get(k)
 }
