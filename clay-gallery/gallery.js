@@ -129,7 +129,9 @@ function mount(item){
 const portrait=item.id==='spots', points=centers[item.id],frameCount=points.length
 const columns=portrait?10:frameCount===168?7:6, perSheet=frameCount===168?56:60
 const fw=portrait?360:640,fh=portrait?640:360
-const [vw,vh]={'curly-tail':[450,318],'red-bird':[390,250],mama:[434,314],tato:[490,358],alisa:[440,336],'two-handles':[430,322],spots:[322,402]}[item.id]
+const [baseWidth,baseHeight]={'curly-tail':[450,318],'red-bird':[390,250],mama:[434,314],tato:[490,358],alisa:[440,336],'two-handles':[430,322],spots:[322,402]}[item.id]
+// Give each turn a fixed viewing area, 20% wider and taller than before.
+const vw=Math.round(baseWidth*1.2),vh=Math.round(baseHeight*1.2)
 const el=document.createElement('article')
 el.className='showPhotos arched'+(portrait?' portrait':'')
 el.id=item.id

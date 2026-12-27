@@ -108,9 +108,10 @@ main article.showPhotos .stage:not(.large),main article.showPhotos.portrait .sta
 .showPhotos .photos canvas.spin{position:static;inset:auto;width:min(100cqw,calc(100cqh * var(--shape)));height:auto;aspect-ratio:var(--shape);background:#d2cfcb}
 .showPhotos .film button,.portrait.showPhotos .film button{aspect-ratio:var(--shape);background:#d2cfcb}
 .showPhotos .film button canvas{position:static;display:block;width:100%;height:auto;pointer-events:none}
+@container (height < 300px){.photos .count{font-size:11px;line-height:14px;padding:2px 8px;bottom:3px}}
 </style>
 <header><h1><svg class="logo" viewBox="0 0 60 60"><path fill="#ffca48" stroke="none" d="M30 12C38-7 54 4 47 19C66 17 61 39 48 38C60 55 38 62 32 48C25 68 6 55 14 41C-5 44-3 21 12 23C0 7 22-2 30 12Z"/><path d="M23 23v4m13-4v4M21 33q8 11 18 0" stroke-width="3"/></svg>Alice’s Clay Gallery</h1><nav aria-label="Figures"><a href="#curly-tail">Curly Tail</a><a href="#red-bird">Red Bird</a><a href="#mama">Mama</a><a href="#tato">Papa</a><a href="#alisa">Alisa</a><a href="#two-handles">Two Handles</a><a href="#spots">Spots</a></nav><div class="languages" role="group" aria-label="Language"><button data-lang="en" lang="en" title="English" aria-label="English">EN</button><button data-lang="pl" lang="pl" title="Polski" aria-label="Polski">PL</button><button data-lang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</button></div></header>
 <div class="layout" role="group" aria-label="Gallery layout">
 <button data-view="list" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v5H4zM4 14h16v5H4z"/></svg>List</button>
 <button data-view="grid" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h7v10H3zM14 3h7v5h-7zM3 17h7v4H3zM14 12h7v9h-7z"/></svg>Masonry</button></div>
-<main></main><script src="gallery.js?v=smooth20"></script></html>
+<main></main><script src="gallery.js?v=space21"></script></html>
