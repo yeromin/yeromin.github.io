@@ -125,9 +125,46 @@ main article.showPhotos .stage:not(.large),main article.showPhotos.portrait .sta
 .static-switch .static-video-choice{gap:4px;padding:8px;color:#40349f;flex-direction:column}
 .static-card .stage.large{max-height:none}
 .static-card .stage.large .static-visual{height:100%;width:100%}
+
+/* Compact scalable navigation, separate from the artwork itself. */
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}
+header h1{width:auto;margin:0 auto 0 0;justify-content:flex-start;text-align:left;min-width:0}
+header h1 .logo{flex:none}
+.catalog-button{width:auto;height:42px;padding:0 12px;gap:8px;white-space:nowrap;border-radius:22px;background:#efedf8;color:#5243b9;font-size:14px;font-weight:700}
+.catalog-button svg{width:18px;height:18px}
+.catalog-total{color:#5444c8;background:#fff;border-radius:12px;padding:3px 7px;font-size:12px;line-height:1.2}
+.catalog-button:hover{background:#e8e4fc;transform:none}
+.catalog-button:focus-visible,.catalog-close:focus-visible,.catalog-results a:focus-visible,.catalog-search:focus-within{outline:2px solid #6651dd;outline-offset:3px}
+#artwork-catalog{position:fixed;inset:0;width:min(92vw,480px);max-width:480px;max-height:min(82dvh,720px);margin:auto;padding:20px 20px 12px;border:1px solid #e8e5e1;border-radius:24px;color:#24263e;background:#fffdfa;box-shadow:0 18px 70px #24263e33;overflow:hidden}
+#artwork-catalog[open]{display:flex;flex-direction:column}
+#artwork-catalog::backdrop{background:#24263e66;backdrop-filter:blur(2px)}
+body.catalog-open{overflow:hidden}
+.catalog-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+#artwork-catalog .catalog-title{font:700 23px/1.2 DM,system-ui,sans-serif;letter-spacing:-.4px;margin:0}
+.catalog-close{width:38px;height:38px;flex:none;background:#efedf8;color:#5444c8}
+.catalog-search{display:flex;align-items:center;gap:10px;border:1px solid #dedbe8;border-radius:14px;padding:0 12px;background:white;min-height:44px}
+.catalog-search svg{color:#77718f;width:20px}
+.catalog-search input{appearance:none;min-width:0;flex:1;background:transparent;border:none;height:44px;outline:none;font:16px DM,system-ui,sans-serif;color:inherit}
+.catalog-count{font-size:13px;font-weight:600;color:#65657b;margin:14px 0 6px}
+.catalog-results{display:block;min-height:0;overflow:auto;overscroll-behavior:contain;padding-right:3px;scrollbar-width:thin}
+.catalog-group{margin:0 0 10px}
+.catalog-group h3{position:sticky;top:0;z-index:1;margin:0;padding:10px 8px 7px;background:#fffdfa;color:#77718f;font-size:12px;font-weight:750}
+.catalog-group ul{list-style:none;padding:0;margin:0}
+.catalog-group li+li{border-top:1px solid #efedf0}
+.catalog-group a{justify-content:space-between;gap:12px;padding:10px 9px;min-height:43px;background:none;border-radius:9px;font-size:15px;font-weight:600;color:#24263e;text-align:left}
+.catalog-group a:hover,.catalog-group a[aria-current=page]{background:#efedf8;color:#5444c8}
+.catalog-kind{font-size:11px;font-weight:650;color:#74708c;flex-shrink:0}
+.catalog-empty{font-size:15px;color:#65657b;padding:12px 8px}
+.gallery-pagination{width:min(90%,1190px);display:flex;justify-content:center;align-items:center;gap:18px;margin:16px auto 44px;font-size:14px;color:#575373}
+.pagination-step{display:flex;gap:6px;align-items:center;padding:9px 12px;border-radius:18px;color:#5444c8;background:#efedf8;font-weight:650}
+.pagination-step[aria-disabled=true]{opacity:.45}
+.pagination-step svg{width:16px;height:16px}
+@media(max-width:850px){header{justify-content:center;padding:12px 0;gap:9px}header h1{width:100%;margin:0;justify-content:center;text-align:center;line-height:1.14}header h1 .logo{width:39px;height:39px}.catalog-button{order:2;height:37px}.languages{order:3}header h1{font-size:clamp(19px,4.7vw,26px)}html:not(:lang(en)) header h1{font-size:clamp(18px,4.4vw,25px)}.return-link{margin-top:14px}}
+@media(max-width:480px){#artwork-catalog{width:calc(100% - 24px);max-width:none;max-height:min(87dvh,720px);padding:16px 14px 10px;border-radius:20px}.catalog-button{font-size:13px;padding:0 10px;gap:5px}.catalog-button svg{width:16px}.languages button{padding:0 9px}.gallery-pagination{gap:9px;font-size:12px}.pagination-step{padding:8px}}
 </style>
-<header><h1><svg class="logo" viewBox="0 0 60 60"><path fill="#ffca48" stroke="none" d="M30 12C38-7 54 4 47 19C66 17 61 39 48 38C60 55 38 62 32 48C25 68 6 55 14 41C-5 44-3 21 12 23C0 7 22-2 30 12Z"/><path d="M23 23v4m13-4v4M21 33q8 11 18 0" stroke-width="3"/></svg>Alice’s Clay Gallery</h1><nav aria-label="Figures"><a href="#curly-tail">Curly Tail</a><a href="#red-bird">Red Bird</a><a href="#mama">Mama</a><a href="#tato">Papa</a><a href="#alisa">Alisa</a><a href="#two-handles">Two Handles</a><a href="#spots">Spots</a><a href="#fruit-basket">Fruit Basket</a><a href="#colourful-arch">Colourful Arch</a><a href="#yellow-cup">Yellow Cup</a><a href="#blue-rabbit">Blue Rabbit</a><a href="#vegetable-basket">Vegetable Basket</a><a href="#clay-picnic">Clay Picnic</a><a href="#rainbow-heart">Rainbow Heart</a><a href="#colourful-decoration">Colourful Decoration</a><a href="#green-dancer">Green Dancer</a><a href="#yellow-twist">Yellow Twist</a><a href="#blue-infinity">Blue Infinity</a><a href="#sun-and-drawing">Sun and Drawing</a><a href="#blue-yellow">Blue and Yellow</a><a href="#yellow-boat">Yellow Boat</a><a href="#colourful-bowl">Colourful Bowl</a><a href="#green-twist">Green Twist</a><a href="#clay-collection">Clay Collection</a></nav><div class="languages" role="group" aria-label="Language"><button data-lang="en" lang="en" title="English" aria-label="English">EN</button><button data-lang="pl" lang="pl" title="Polski" aria-label="Polski">PL</button><button data-lang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</button></div></header>
+<header><h1><svg class="logo" viewBox="0 0 60 60"><path fill="#ffca48" stroke="none" d="M30 12C38-7 54 4 47 19C66 17 61 39 48 38C60 55 38 62 32 48C25 68 6 55 14 41C-5 44-3 21 12 23C0 7 22-2 30 12Z"/><path d="M23 23v4m13-4v4M21 33q8 11 18 0" stroke-width="3"/></svg>Alice’s Clay Gallery</h1><button id="catalog-button" type="button" class="catalog-button" aria-haspopup="dialog" aria-controls="artwork-catalog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M16 5v0"/></svg><span>Browse artworks</span><span class="catalog-total"></span></button><div class="languages" role="group" aria-label="Language"><button data-lang="en" lang="en" title="English" aria-label="English">EN</button><button data-lang="pl" lang="pl" title="Polski" aria-label="Polski">PL</button><button data-lang="uk" lang="uk" title="Українська" aria-label="Українська">УКР</button></div></header>
+<dialog id="artwork-catalog" aria-label="Artwork index"><div class="catalog-top"><h2 class="catalog-title">Artwork index</h2><button class="catalog-close" type="button" aria-label="Close catalog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="catalog-search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" autocomplete="off" placeholder="Search by name" aria-label="Search artworks"></div><p class="catalog-count" aria-live="polite"></p><nav class="catalog-results" aria-label="Figures"></nav></dialog>
 <div class="layout" role="group" aria-label="Gallery layout">
 <button data-view="list" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v5H4zM4 14h16v5H4z"/></svg>List</button>
 <button data-view="grid" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h7v10H3zM14 3h7v5h-7zM3 17h7v4H3zM14 12h7v9h-7z"/></svg>Masonry</button></div>
-<main></main><script src="gallery.js?v=collection27"></script></html>
+<main></main><script src="gallery.js?v=catalog28"></script></html>

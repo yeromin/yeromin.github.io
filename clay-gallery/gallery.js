@@ -4,6 +4,18 @@ let savedLanguage
 try{savedLanguage=localStorage.getItem('clay-language')}catch{}
 const lang=[urlLanguage,savedLanguage,'en'].find(l=>languages.includes(l))
 const translations={
+"Browse artworks":["Przeglądaj prace","Переглянути роботи"],
+"Artwork index":["Spis prac","Каталог робіт"],
+"Search artworks":["Szukaj prac","Пошук робіт"],
+"Search by name":["Szukaj według nazwy","Пошук за назвою"],
+"Close catalog":["Zamknij katalog","Закрити каталог"],
+"No artworks found":["Nie znaleziono prac","Робіт не знайдено"],
+"All artworks":["Wszystkie prace","Усі роботи"],
+"Artworks found":["Znalezione prace","Знайдено робіт"],
+"Page":["Strona","Сторінка"],
+"Previous page":["Poprzednia strona","Попередня сторінка"],
+"Next page":["Następna strona","Наступна сторінка"],
+"Gallery pages":["Strony galerii","Сторінки галереї"],
 "Yellow Twist":["Żółty skręt","Жовтий завиток"],
 "Blue Infinity":["Niebieska ósemka","Синя вісімка"],
 "Sun and Drawing":["Słońce i rysunek","Сонечко й малюнок"],
@@ -108,9 +120,78 @@ function pageLink(id){
 function refreshLinks(){
  for(const link of document.querySelectorAll('a[data-item]'))link.href=pageLink(link.dataset.item)
 }
-for(const link of document.querySelectorAll('header nav a')){
- link.dataset.item=link.hash.slice(1)
- if(link.dataset.item===selected?.id)link.setAttribute('aria-current','page')
+// The gallery data is the single source of truth for the artwork picker.
+const catalog=document.querySelector('#artwork-catalog')
+const catalogButton=document.querySelector('#catalog-button')
+const catalogSearch=catalog.querySelector('input')
+const catalogResults=catalog.querySelector('.catalog-results')
+const resultCount=catalog.querySelector('.catalog-count')
+const catalogClose=catalog.querySelector('.catalog-close')
+catalogButton.querySelector('.catalog-total').textContent=gallery.length
+catalogButton.setAttribute('aria-label',t('Browse artworks')+' · '+gallery.length)
+catalog.setAttribute('aria-label',t('Artwork index'))
+catalogSearch.placeholder=t('Search by name')
+catalogSearch.setAttribute('aria-label',t('Search artworks'))
+catalogClose.setAttribute('aria-label',t('Close catalog'))
+catalogClose.title=t('Close catalog')
+catalog.querySelector('.catalog-title').textContent=t('Artwork index')
+const normalizeSearch=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ł/g,'l').trim()
+const catalogItems=gallery.slice().reverse().sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0))
+function renderCatalog(){
+ const words=normalizeSearch(catalogSearch.value).split(/\s+/).filter(Boolean)
+ const matches=catalogItems.filter(item=>{
+  const haystack=normalizeSearch([item.title,item.id,t(item.title),...(translations[item.title]||[]),item.date,t(item.date)].join(' '))
+  return words.every(word=>haystack.includes(word))
+ })
+ resultCount.textContent=t(words.length?'Artworks found':'All artworks')+': '+matches.length
+ catalogResults.replaceChildren()
+ if(!matches.length){
+  const empty=document.createElement('p');empty.className='catalog-empty';empty.textContent=t('No artworks found');catalogResults.append(empty);return
+ }
+ const groups=new Map()
+ for(const item of matches){if(!groups.has(item.date))groups.set(item.date,[]);groups.get(item.date).push(item)}
+ for(const [date,items] of groups){
+  const section=document.createElement('section');section.className='catalog-group'
+  const heading=document.createElement('h3');heading.textContent=t(date);section.append(heading)
+  const list=document.createElement('ul')
+  for(const item of items){
+   const li=document.createElement('li'),link=document.createElement('a'),name=document.createElement('span')
+   link.href=pageLink(item.id);name.textContent=t(item.title);link.append(name)
+   const indicator=document.createElement('span');indicator.className='catalog-kind'
+   indicator.textContent=staticMedia[item.id]?t(staticMedia[item.id].video?'Video':'Photo'):'360°'
+   link.append(indicator)
+   if(item.id===selected?.id)link.setAttribute('aria-current','page')
+   li.append(link);list.append(li)
+  }
+  section.append(list);catalogResults.append(section)
+ }
+}
+catalogButton.addEventListener('click',()=>{
+ catalogSearch.value='';renderCatalog();catalog.showModal();document.body.classList.add('catalog-open');catalogSearch.focus({preventScroll:true})
+})
+catalogClose.addEventListener('click',()=>catalog.close())
+catalog.addEventListener('click',e=>{if(e.target===catalog){const rect=catalog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)catalog.close()}})
+catalog.addEventListener('close',()=>{document.body.classList.remove('catalog-open');catalogButton.focus({preventScroll:true})})
+catalogSearch.addEventListener('input',renderCatalog)
+const PAGE_SIZE=36
+const pages=Math.max(1,Math.ceil(gallery.length/PAGE_SIZE))
+const anchorIndex=gallery.findIndex(item=>item.id===location.hash.slice(1))
+const requestedPage=Number.parseInt(params.get('page'),10)||1
+const currentPage=anchorIndex>=0?Math.floor(anchorIndex/PAGE_SIZE)+1:Math.min(pages,Math.max(1,requestedPage))
+function renderPagination(){
+ if(pages<=1)return
+ const pagination=document.createElement('nav');pagination.className='gallery-pagination';pagination.setAttribute('aria-label',t('Gallery pages'))
+ function paginationLink(page,label,arrow){
+  const element=document.createElement(page<1||page>pages?'span':'a');element.className='pagination-step'
+  element.textContent=label;element.setAttribute('aria-label',label)
+  if(element.tagName==='A'){const url=new URL(location.href);url.hash='';url.searchParams.delete('item');if(page===1)url.searchParams.delete('page');else url.searchParams.set('page',page);element.href=url.href}
+  else element.setAttribute('aria-disabled','true')
+  element.insertAdjacentHTML(arrow==='left'?'afterbegin':'beforeend',icon(arrow==='left'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'))
+  return element
+ }
+ const status=document.createElement('span');status.textContent=t('Page')+' '+currentPage+' / '+pages
+ pagination.append(paginationLink(currentPage-1,t('Previous page'),'left'),status,paginationLink(currentPage+1,t('Next page'),'right'))
+ main.after(pagination)
 }
 if(selected){
  document.title=t(selected.title)+' · '+document.title
@@ -120,7 +201,7 @@ if(selected){
  back.innerHTML=icon('M20 12H4m6-6-6 6 6 6')+t('Back to gallery')
  document.querySelector('.layout').replaceWith(back)
  mount(selected)
-}else for(const item of gallery)mount(item)
+}else{for(const item of gallery.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE))mount(item);renderPagination()}
 refreshLinks()
 translateLabels()
 function measure(){
@@ -138,6 +219,7 @@ function layout(view,focus){
  else url.hash=''
  history.replaceState(null,'',url)
  refreshLinks()
+ document.querySelectorAll('.gallery-pagination a').forEach(link=>{const target=new URL(link.href);if(view==='grid')target.searchParams.set('view','grid');else target.searchParams.delete('view');link.href=target.href})
  measure()
  if(focus?.matches('article')){focus.scrollIntoView();focus.querySelector('.photos,.static-visual')?.focus({preventScroll:true})}
 }
