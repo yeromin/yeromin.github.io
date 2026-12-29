@@ -19,6 +19,7 @@ const gallery=records.map(record=>{
 })
 function t(key){return translations[key]?.[languages.indexOf(lang)-1]??key}
 document.documentElement.lang=lang
+if(languages.includes(urlLanguage))document.querySelector('.gallery-home').href='./?lang='+lang
 document.title=t(document.title)
 for(const btn of document.querySelectorAll('[data-lang]')){
  btn.setAttribute('aria-pressed',btn.dataset.lang===lang)
