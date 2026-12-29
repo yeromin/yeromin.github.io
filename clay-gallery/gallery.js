@@ -180,23 +180,25 @@ if(selected){
 }else{for(const item of gallery.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE))mount(item);renderPagination()}
 refreshLinks()
 translateLabels()
-function layout(view,focus){
+function applyLayout(view){
  main.classList.toggle('grid',view==='grid')
  layouts.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.view===view))
+}
+function layout(view,focus){
+ applyLayout(view)
  const url=new URL(location.href)
- if(view==='grid')url.searchParams.set('view','grid')
- else url.searchParams.delete('view')
+ url.searchParams.set('view',view)
  url.searchParams.delete('pose')
  if(focus?.matches('article'))url.hash=focus.id
  else url.hash=''
  history.replaceState(null,'',url)
  refreshLinks()
- document.querySelectorAll('.gallery-pagination a').forEach(link=>{const target=new URL(link.href);if(view==='grid')target.searchParams.set('view','grid');else target.searchParams.delete('view');link.href=target.href})
+ document.querySelectorAll('.gallery-pagination a').forEach(link=>{const target=new URL(link.href);target.searchParams.set('view',view);link.href=target.href})
  if(focus?.matches('article')){focus.scrollIntoView();focus.querySelector('.photos,.static-visual')?.focus({preventScroll:true})}
 }
 layouts.forEach(btn=>btn.onclick=()=>layout(btn.dataset.view))
-if(!selected&&params.get('view')==='grid')layout('grid',document.getElementById(location.hash.slice(1)))
-else if(!selected&&anchorIndex>=0)document.getElementById(gallery[anchorIndex].id).scrollIntoView()
+if(!selected)applyLayout(params.get('view')==='list'?'list':'grid')
+if(!selected&&anchorIndex>=0)document.getElementById(gallery[anchorIndex].id).scrollIntoView()
 
 function mount(item){
 if(item.media)return mountStatic(item)
