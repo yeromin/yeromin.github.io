@@ -1,6 +1,6 @@
-# Warsaw projects
+# Projects
 
-The GitHub Pages homepage links to the [Warsaw sunset tracker](https://yeromin.github.io/warsaw-sunset/) and the [Mikrowyprawy z Warszawy trip guide](https://yeromin.github.io/mikrowyprawy/).
+The [homepage](https://yeromin.github.io/) features [Alice’s Clay Gallery](https://yeromin.github.io/clay-gallery/), [Mikrowyprawy z Warszawy](https://yeromin.github.io/mikrowyprawy/) and the [Warsaw sunset tracker](https://yeromin.github.io/warsaw-sunset/). The searchable list of public repositories lives in `index.html`. When adding a repository, update the appropriate group and its count. The links work without JavaScript.
 
 The trip guide is a static index of places and posts from [@mikrowyprawy_z_warszawy](https://www.instagram.com/mikrowyprawy_z_warszawy/) and [@amazingpolandtrip](https://www.instagram.com/amazingpolandtrip/). The Amazing Poland Trip filter includes every place linked to that profile, including entries where visitor access still needs checking. Edit `mikrowyprawy/data/catalog.json` to maintain place descriptions, access checks, Google Maps links, and post associations. Place IDs are stable. Suggested ages describe likely interest. Verified access reflects the linked source and check date.
 
