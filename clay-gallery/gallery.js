@@ -179,10 +179,6 @@ if(selected){
 }else{for(const item of gallery.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE))mount(item);renderPagination()}
 refreshLinks()
 translateLabels()
-function measure(){
- if(!main.classList.contains('grid'))return
- for(const card of main.children)card.style.gridRowEnd='span '+Math.ceil(card.getBoundingClientRect().height+24)
-}
 function layout(view,focus){
  main.classList.toggle('grid',view==='grid')
  layouts.forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.view===view))
@@ -195,14 +191,11 @@ function layout(view,focus){
  history.replaceState(null,'',url)
  refreshLinks()
  document.querySelectorAll('.gallery-pagination a').forEach(link=>{const target=new URL(link.href);if(view==='grid')target.searchParams.set('view','grid');else target.searchParams.delete('view');link.href=target.href})
- measure()
  if(focus?.matches('article')){focus.scrollIntoView();focus.querySelector('.photos,.static-visual')?.focus({preventScroll:true})}
 }
 layouts.forEach(btn=>btn.onclick=()=>layout(btn.dataset.view))
 if(!selected&&params.get('view')==='grid')layout('grid',document.getElementById(location.hash.slice(1)))
 else if(!selected&&anchorIndex>=0)document.getElementById(gallery[anchorIndex].id).scrollIntoView()
-const observer=new ResizeObserver(measure)
-for(const card of main.children)observer.observe(card)
 
 function mount(item){
 if(item.media)return mountStatic(item)
