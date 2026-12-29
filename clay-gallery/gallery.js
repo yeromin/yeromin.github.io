@@ -378,11 +378,6 @@ function mountStatic(item){
  const media=item.media,el=document.createElement('article')
  el.className='static-card showPhotos arched';el.id=item.id;el.style.setProperty('--shape',media.shape)
  el.innerHTML='<section><div class="stage static-stage"><'+(selected?'div':'a')+' class="static-visual" '+(selected?'tabindex="0"':'data-item="'+item.id+'" aria-label="'+t(item.title)+'"')+'><img alt="'+t(item.title)+'" src="'+media.photos[0]+'" loading="'+(selected?'eager':'lazy')+'"></'+(selected?'div':'a')+'>'+button('Expand view','M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5','expand')+'</div><div class="static-switch"></div></section><aside><span class="tag">'+item.material+'</span><h2>'+item.title+'<svg class="line" viewBox="0 0 260 19" preserveAspectRatio="none"><path d="M4 13Q106 -2 256 9M41 9Q129 6 223 13"/></svg></h2><dl><div><dt>'+icon('M4 6h16v15H4zM8 3v5m8-5v5M4 11h16')+'Recorded</dt><dd>'+item.date+'</dd></div><div><dt>'+icon('M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0')+'Place</dt><dd>'+item.place+'</dd></div><div><dt>'+icon('M4 21V11h16v10M2 21h20M4 15q2 3 4 0 2 3 4 0 2 3 4 0 2 3 4 0M12 11V7m0-3v-2')+'Alice’s age</dt><dd>'+item.age+' years old</dd></div></dl></aside>'
- if(item.material==='Photo'){
-  const details=el.querySelector('dl')
-  details.querySelectorAll('div:not(:first-child)').forEach(row=>row.remove())
-  details.querySelector('dt').lastChild.textContent=({en:'Added',pl:'Dodano',uk:'Додано'})[lang]
- }
  main.append(el)
  const stage=el.querySelector('.stage'),visual=el.querySelector('.static-visual'),img=visual.querySelector('img'),strip=el.querySelector('.static-switch')
  const expand=el.querySelector('.expand')
