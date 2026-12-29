@@ -1068,5 +1068,163 @@
       ],
       "shape": 0.75
     }
+  },
+  {
+    "id": "blue-boot",
+    "title": {
+      "en": "Blue Boot",
+      "pl": "Niebieski bucik",
+      "uk": "Синій чобіток"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "360",
+    "rotation": {
+      "width": 450,
+      "height": 400,
+      "count": 180,
+      "columns": 6,
+      "perSheet": 30,
+      "duration": 6767,
+      "sheetPrefix": "smooth/blue-boot",
+      "preview": "smooth/blue-boot-thumbs.webp"
+    }
+  },
+  {
+    "id": "purple-spiral",
+    "title": {
+      "en": "Purple Spiral",
+      "pl": "Fioletowa spirala",
+      "uk": "Фіолетова спіраль"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/art-5333.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "red-bow",
+    "title": {
+      "en": "Red Bow",
+      "pl": "Czerwona kokarda",
+      "uk": "Червоний бантик"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/art-5334.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "spotted-lizard",
+    "title": {
+      "en": "Spotted Lizard",
+      "pl": "Łaciasta jaszczurka",
+      "uk": "Плямиста ящірка"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/art-5335.jpg",
+        "media/art-5336.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "little-star",
+    "title": {
+      "en": "Little Star",
+      "pl": "Gwiazdka",
+      "uk": "Зірочка"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/art-5337.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "paper-lantern",
+    "title": {
+      "en": "Paper Lantern",
+      "pl": "Papierowy lampion",
+      "uk": "Паперовий ліхтарик"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/art-5338.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "paper-ice-pop",
+    "title": {
+      "en": "Paper Ice Pop",
+      "pl": "Papierowy lód na patyku",
+      "uk": "Паперове морозиво на паличці"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/art-5339.jpg",
+        "media/art-5340.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "colourful-spiral",
+    "title": {
+      "en": "Colourful Spiral",
+      "pl": "Kolorowa spirala",
+      "uk": "Кольорова спіраль"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/art-5341.jpg"
+      ],
+      "shape": 0.75
+    }
   }
 ]
