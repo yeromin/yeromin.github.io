@@ -914,5 +914,159 @@
       "sheetPrefix": "smooth/blue-cat",
       "preview": "smooth/blue-cat-thumbs.webp"
     }
+  },
+  {
+    "id": "glitter-mosaic",
+    "title": {
+      "en": "Glitter Mosaic",
+      "pl": "Brokatowa mozaika",
+      "uk": "Блискуча мозаїка"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/glitter-mosaic.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "silver-swirls",
+    "title": {
+      "en": "Silver Swirls",
+      "pl": "Srebrne zawijasy",
+      "uk": "Срібні завитки"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/silver-swirls.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "yellow-point",
+    "title": {
+      "en": "Yellow Peak",
+      "pl": "Żółty szczyt",
+      "uk": "Жовта вершина"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Cardboard and plasticine",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/yellow-point.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "green-boots",
+    "title": {
+      "en": "Green Boots",
+      "pl": "Zielone buty",
+      "uk": "Зелені чобітки"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/green-boots.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "pink-swirl",
+    "title": {
+      "en": "Pink Swirl",
+      "pl": "Różowy zawijas",
+      "uk": "Рожевий завиток"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/pink-swirl-1.jpg",
+        "media/pink-swirl-2.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "colour-grid",
+    "title": {
+      "en": "Rows of Colour",
+      "pl": "Kolorowe rzędy",
+      "uk": "Кольорові ряди"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Cardboard and plasticine",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/colour-grid.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "pink-and-green",
+    "title": {
+      "en": "Pink and Green",
+      "pl": "Róż i zieleń",
+      "uk": "Рожевий і зелений"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/pink-and-green-1.jpg",
+        "media/pink-and-green-2.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "white-dancer",
+    "title": {
+      "en": "White Dancer",
+      "pl": "Biała tancerka",
+      "uk": "Біла танцівниця"
+    },
+    "date": "2026-12-29",
+    "age": 7,
+    "place": "Home",
+    "material": "Plasticine",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/white-dancer.jpg"
+      ],
+      "shape": 0.75
+    }
   }
 ]
