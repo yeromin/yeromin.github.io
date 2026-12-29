@@ -1068,5 +1068,56 @@
       ],
       "shape": 0.75
     }
+  },
+  {
+    "id": "formal-garden",
+    "title": {
+      "en": "Formal Garden",
+      "pl": "Ogród formalny",
+      "uk": "Регулярний сад"
+    },
+    "date": "2026-12-29",
+    "material": "Photo",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/formal-garden.jpg"
+      ],
+      "shape": 1.2282515073212747
+    }
+  },
+  {
+    "id": "woodland-road",
+    "title": {
+      "en": "Woodland Road",
+      "pl": "Leśna droga",
+      "uk": "Лісова дорога"
+    },
+    "date": "2026-12-29",
+    "material": "Photo",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/woodland-road.jpg"
+      ],
+      "shape": 1.5808113329040567
+    }
+  },
+  {
+    "id": "river-mist",
+    "title": {
+      "en": "River Mist",
+      "pl": "Mgła nad rzeką",
+      "uk": "Туман над річкою"
+    },
+    "date": "2026-12-29",
+    "material": "Photo",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/river-mist.jpg"
+      ],
+      "shape": 1.4981273408239701
+    }
   }
 ]
