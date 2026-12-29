@@ -3,15 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" data-i18n-content="homeMeta" content="Explore day trips from Warsaw and track sunrise, sunset, and twilight.">
+  <meta name="description" data-i18n-content="homeMeta" content="Browse Alice’s clay gallery, plan day trips from Warsaw, track sunsets, and explore yeromin’s public GitHub projects.">
   <meta name="theme-color" content="#ffffff">
-  <title data-i18n="homeTitle">Warsaw projects · yeromin</title>
+  <title data-i18n="homeTitle">Projects · yeromin</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css?v=11">
-  <script type="module">
-    import { wireLanguageSwitch } from "./assets/i18n.js?v=7";
-    wireLanguageSwitch();
-  </script>
+  <link rel="stylesheet" href="assets/site.css?v=12">
+  <script type="module" src="assets/projects.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -20,6 +17,7 @@
       <a class="wordmark" href="./" aria-label="yeromin home" data-i18n-aria-label="siteHome"><span class="brand-mark" aria-hidden="true">✦</span>yeromin</a>
       <nav class="site-nav" aria-label="Main navigation" data-i18n-aria-label="navigation">
         <a href="./" aria-current="page" data-i18n="home">Home</a>
+        <a href="clay-gallery/" data-i18n="gallery">Gallery</a>
         <a href="mikrowyprawy/" data-i18n="trips">Trips</a>
         <a href="https://yeromin.github.io/warsaw-sunset/" data-i18n="sunset">Sunset</a>
       </nav>
@@ -32,11 +30,20 @@
 
   <main id="main" class="shell home-main">
     <div class="home-intro">
-      <h1 data-i18n="homeHeading">Warsaw projects</h1>
-      <p data-i18n="homeIntro">Find a day trip near Warsaw or see when the sun sets.</p>
+      <h1 data-i18n="homeHeading">Projects</h1>
     </div>
 
     <div class="project-grid">
+      <a class="project-card" href="clay-gallery/">
+        <img src="clay-gallery/media/rainbow-heart-1.jpg" alt="" width="1152" height="1536">
+        <div class="project-info">
+          <div>
+            <h2 data-i18n="clayTitle">Alice’s Clay Gallery</h2>
+            <p data-i18n="clayIntro">Turn the figures around to see them from every angle.</p>
+          </div>
+          <span class="arrow-circle" aria-hidden="true">→</span>
+        </div>
+      </a>
       <a class="project-card" href="mikrowyprawy/">
         <img src="assets/woodland.jpg" alt="" width="1360" height="907" fetchpriority="high">
         <div class="project-info">
@@ -58,6 +65,125 @@
         </div>
       </a>
     </div>
+
+    <section class="repos" aria-labelledby="repo-title">
+      <div class="repo-header">
+        <h2 id="repo-title" data-i18n="repositories">GitHub repositories</h2>
+        <label class="field" hidden>
+          <span class="sr-only" data-i18n="repoSearch">Search repositories</span>
+          <input id="repo-search" type="search" placeholder="Search repositories" data-i18n-placeholder="repoSearch">
+        </label>
+      </div>
+      <details class="repo-group" open>
+        <summary><span data-i18n="myRepos">My repositories</span> <span class="repo-count">11</span></summary>
+        <ul>
+          <li><a href="https://github.com/yeromin/warsaw-sunset">warsaw-sunset</a> <a class="demo-link" href="/warsaw-sunset/" data-i18n="demo">Open site</a></li>
+          <li><a href="https://github.com/yeromin/warsaw-sunset-rust">warsaw-sunset-rust</a> <a class="demo-link" href="/warsaw-sunset-rust/" data-i18n="demo">Open site</a></li>
+          <li><a href="https://github.com/yeromin/yeromin.github.io">yeromin.github.io</a></li>
+          <li><a href="https://github.com/yeromin/140839-six-cities-4">140839-six-cities-4</a></li>
+          <li><a href="https://github.com/yeromin/anastasiiayeromina.com">anastasiiayeromina.com</a></li>
+          <li><a href="https://github.com/yeromin/CommandLine-TS">CommandLine-TS</a></li>
+          <li><a href="https://github.com/yeromin/frontend-project-46">frontend-project-46</a></li>
+          <li><a href="https://github.com/yeromin/frontend-project-lvl1">frontend-project-lvl1</a></li>
+          <li><a href="https://github.com/yeromin/NodeJS">NodeJS</a></li>
+          <li><a href="https://github.com/yeromin/python-project-lvl1">python-project-lvl1</a></li>
+          <li><a href="https://github.com/yeromin/user-list-react-mobx-query">user-list-react-mobx-query</a></li>
+        </ul>
+      </details>
+      <details class="repo-group">
+        <summary><span data-i18n="forks">Forks</span> <span class="repo-count">87</span></summary>
+        <ul>
+          <li><a href="https://github.com/yeromin/react_people-table-advanced">react_people-table-advanced</a> <a class="demo-link" href="/react_people-table-advanced/" data-i18n="demo">Open site</a></li>
+          <li><a href="https://github.com/yeromin/react_people-table-basics">react_people-table-basics</a> <a class="demo-link" href="/react_people-table-basics/" data-i18n="demo">Open site</a></li>
+          <li><a href="https://github.com/yeromin/react_redux-list-of-todos">react_redux-list-of-todos</a> <a class="demo-link" href="/react_redux-list-of-todos/" data-i18n="demo">Open site</a></li>
+          <li><a href="https://github.com/yeromin/react_tabs-with-router">react_tabs-with-router</a> <a class="demo-link" href="/react_tabs-with-router/" data-i18n="demo">Open site</a></li>
+          <li><a href="https://github.com/yeromin/react_todo-app-add-and-delete">react_todo-app-add-and-delete</a> <a class="demo-link" href="/react_todo-app-add-and-delete/" data-i18n="demo">Open site</a></li>
+          <li><a href="https://github.com/yeromin/react_todo-app-loading-todos">react_todo-app-loading-todos</a> <a class="demo-link" href="/react_todo-app-loading-todos/" data-i18n="demo">Open site</a></li>
+          <li><a href="https://github.com/yeromin/react_todo-app-with-api">react_todo-app-with-api</a> <a class="demo-link" href="/react_todo-app-with-api/" data-i18n="demo">Open site</a></li>
+          <li><a href="https://github.com/yeromin/azure_task_1_initial_setup">azure_task_1_initial_setup</a></li>
+          <li><a href="https://github.com/yeromin/azure_task_2_create_a_vm">azure_task_2_create_a_vm</a></li>
+          <li><a href="https://github.com/yeromin/azure_task_3_attach_data_disk">azure_task_3_attach_data_disk</a></li>
+          <li><a href="https://github.com/yeromin/azure_task_4_reset_vm_password">azure_task_4_reset_vm_password</a></li>
+          <li><a href="https://github.com/yeromin/azure_task_5_move_vm_to_new_region">azure_task_5_move_vm_to_new_region</a></li>
+          <li><a href="https://github.com/yeromin/azure_task_6_estimate_costs">azure_task_6_estimate_costs</a></li>
+          <li><a href="https://github.com/yeromin/azure_task_7_work_with_objects_in_powershell">azure_task_7_work_with_objects_in_powershell</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist">devops_todolist</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist_docker_core_task_2_volumes">devops_todolist_docker_core_task_2_volumes</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist_docker_core_task_3_docker_compose">devops_todolist_docker_core_task_3_docker_compose</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist_kubernetes_task_3_write_a_manifest">devops_todolist_kubernetes_task_3_write_a_manifest</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist_kubernetes_task_4_adding_services">devops_todolist_kubernetes_task_4_adding_services</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist_kubernetes_task_5_working_with_deployments">devops_todolist_kubernetes_task_5_working_with_deployments</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist_kubernetes_task_6_working_with_deamonsets_and_jobs">devops_todolist_kubernetes_task_6_working_with_deamonsets_and_jobs</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist_kubernetes_task_7_configuration_management">devops_todolist_kubernetes_task_7_configuration_management</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist_kubernetes_task_8_volumes">devops_todolist_kubernetes_task_8_volumes</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist_kubernetes_task_9_working_with_statefuset">devops_todolist_kubernetes_task_9_working_with_statefuset</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist_kubernetes_task_10_ingress">devops_todolist_kubernetes_task_10_ingress</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist_kubernetes_task_11_controlling_scheduling">devops_todolist_kubernetes_task_11_controlling_scheduling</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist_kubernetes_task_12_helm_charts">devops_todolist_kubernetes_task_12_helm_charts</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist_kubernetes_task_12_rbac">devops_todolist_kubernetes_task_12_rbac</a></li>
+          <li><a href="https://github.com/yeromin/devops_todolist_monitoring_task">devops_todolist_monitoring_task</a></li>
+          <li><a href="https://github.com/yeromin/js_herbivores_and_carnivores">js_herbivores_and_carnivores</a></li>
+          <li><a href="https://github.com/yeromin/js_stateful-clones">js_stateful-clones</a></li>
+          <li><a href="https://github.com/yeromin/js_style-to-object">js_style-to-object</a></li>
+          <li><a href="https://github.com/yeromin/js_task-transportation-on-vacation">js_task-transportation-on-vacation</a></li>
+          <li><a href="https://github.com/yeromin/py-cache-decorator">py-cache-decorator</a></li>
+          <li><a href="https://github.com/yeromin/py-car-wash-station">py-car-wash-station</a></li>
+          <li><a href="https://github.com/yeromin/py-cat-and-dog-years">py-cat-and-dog-years</a></li>
+          <li><a href="https://github.com/yeromin/py-cinema-visit">py-cinema-visit</a></li>
+          <li><a href="https://github.com/yeromin/py-copy-file">py-copy-file</a></li>
+          <li><a href="https://github.com/yeromin/py-count-occurrences">py-count-occurrences</a></li>
+          <li><a href="https://github.com/yeromin/py-create-file-every-second">py-create-file-every-second</a></li>
+          <li><a href="https://github.com/yeromin/py-create-file-from-input">py-create-file-from-input</a></li>
+          <li><a href="https://github.com/yeromin/py-distance-class">py-distance-class</a></li>
+          <li><a href="https://github.com/yeromin/py-get-coin-combination">py-get-coin-combination</a></li>
+          <li><a href="https://github.com/yeromin/py-is-isogram">py-is-isogram</a></li>
+          <li><a href="https://github.com/yeromin/py-knights-fighting">py-knights-fighting</a></li>
+          <li><a href="https://github.com/yeromin/py-linter-formatter">py-linter-formatter</a></li>
+          <li><a href="https://github.com/yeromin/py-lockdown-cafe">py-lockdown-cafe</a></li>
+          <li><a href="https://github.com/yeromin/py-move-file">py-move-file</a></li>
+          <li><a href="https://github.com/yeromin/py-mutable-immutable">py-mutable-immutable</a></li>
+          <li><a href="https://github.com/yeromin/py-online-course">py-online-course</a></li>
+          <li><a href="https://github.com/yeromin/py-person-class">py-person-class</a></li>
+          <li><a href="https://github.com/yeromin/py-split-integer">py-split-integer</a></li>
+          <li><a href="https://github.com/yeromin/py-work-with-file">py-work-with-file</a></li>
+          <li><a href="https://github.com/yeromin/rda_task_1_create_database">rda_task_1_create_database</a></li>
+          <li><a href="https://github.com/yeromin/rda_task_2_create_indexes">rda_task_2_create_indexes</a></li>
+          <li><a href="https://github.com/yeromin/rda_task_3_transactions">rda_task_3_transactions</a></li>
+          <li><a href="https://github.com/yeromin/rda_task_4_database_normalization">rda_task_4_database_normalization</a></li>
+          <li><a href="https://github.com/yeromin/rda_task_5_stored_procedures">rda_task_5_stored_procedures</a></li>
+          <li><a href="https://github.com/yeromin/rda_task_6_create_users">rda_task_6_create_users</a></li>
+          <li><a href="https://github.com/yeromin/rda_task_7_database_engines">rda_task_7_database_engines</a></li>
+          <li><a href="https://github.com/yeromin/rda_task_8_configure_database_server">rda_task_8_configure_database_server</a></li>
+          <li><a href="https://github.com/yeromin/rda_task_9_running_database_migrations">rda_task_9_running_database_migrations</a></li>
+          <li><a href="https://github.com/yeromin/rda_task_10_monitor_error_log">rda_task_10_monitor_error_log</a></li>
+          <li><a href="https://github.com/yeromin/rda_task_11_monitor_slow_queries">rda_task_11_monitor_slow_queries</a></li>
+          <li><a href="https://github.com/yeromin/rda_task_12_backup_database">rda_task_12_backup_database</a></li>
+          <li><a href="https://github.com/yeromin/react_add-todo-form">react_add-todo-form</a></li>
+          <li><a href="https://github.com/yeromin/react_clock">react_clock</a></li>
+          <li><a href="https://github.com/yeromin/react_counter-js">react_counter-js</a></li>
+          <li><a href="https://github.com/yeromin/react_decompose">react_decompose</a></li>
+          <li><a href="https://github.com/yeromin/react_dynamic-list-of-goods">react_dynamic-list-of-goods</a></li>
+          <li><a href="https://github.com/yeromin/react_dynamic-list-of-todos">react_dynamic-list-of-todos</a></li>
+          <li><a href="https://github.com/yeromin/react_goods-selector-js">react_goods-selector-js</a></li>
+          <li><a href="https://github.com/yeromin/react_keyboard">react_keyboard</a></li>
+          <li><a href="https://github.com/yeromin/react_list-of-goods-hooks">react_list-of-goods-hooks</a></li>
+          <li><a href="https://github.com/yeromin/react_list-of-goods-js">react_list-of-goods-js</a></li>
+          <li><a href="https://github.com/yeromin/react_movies-list-add-form">react_movies-list-add-form</a></li>
+          <li><a href="https://github.com/yeromin/react_movies-list-filter-js">react_movies-list-filter-js</a></li>
+          <li><a href="https://github.com/yeromin/react_movies-list-js">react_movies-list-js</a></li>
+          <li><a href="https://github.com/yeromin/react_person">react_person</a></li>
+          <li><a href="https://github.com/yeromin/react_static-list-of-posts-js">react_static-list-of-posts-js</a></li>
+          <li><a href="https://github.com/yeromin/react_static-list-of-todos-js">react_static-list-of-todos-js</a></li>
+          <li><a href="https://github.com/yeromin/react_sum">react_sum</a></li>
+          <li><a href="https://github.com/yeromin/react_tabs-js">react_tabs-js</a></li>
+          <li><a href="https://github.com/yeromin/reactwarriors-form-task">reactwarriors-form-task</a></li>
+          <li><a href="https://github.com/yeromin/rscode">rscode</a></li>
+          <li><a href="https://github.com/yeromin/serditov">serditov</a></li>
+          <li><a href="https://github.com/yeromin/ts_figures_classes">ts_figures_classes</a></li>
+        </ul>
+      </details>
+      <p role="status" data-i18n="noRepos" hidden>No matching repositories.</p>
+    </section>
   </main>
 
   <footer class="site-footer shell">

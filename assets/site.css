@@ -181,12 +181,12 @@ img { display: block; max-width: 100%; }
 .button-primary { background: var(--blue); color: var(--paper); }
 .button-primary:hover { background: var(--blue-dark); color: var(--paper); }
 
-.home-main { padding-block: clamp(52px, 7vw, 88px) 64px; }
-.home-intro { margin-bottom: 36px; }
-.home-intro h1 { font-size: clamp(3rem, 7vw, 5.35rem); }
-.home-intro p { margin-top: 13px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.16rem); }
+.home-main { padding-block: clamp(36px, 4vw, 56px) 56px; }
+.home-intro { margin-bottom: 28px; }
+.home-intro h1 { font-size: clamp(2.7rem, 5vw, 4.5rem); }
 
-.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+
+.project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 
 .project-card {
   overflow: hidden;
@@ -204,9 +204,9 @@ img { display: block; max-width: 100%; }
   color: var(--ink);
 }
 
-.project-card img { width: 100%; height: clamp(172px, 22vw, 265px); object-fit: cover; }
-.project-info { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 22px 24px 24px; }
-.project-info h2 { font-size: clamp(1.38rem, 2.7vw, 2.05rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.04em; }
+.project-card img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 56%; }
+.project-info { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; padding: 20px; }
+.project-info h2 { font-size: clamp(1.25rem, 1.8vw, 1.55rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.04em; }
 .project-info p { margin-top: 8px; color: var(--muted); font-size: 0.95rem; }
 
 .arrow-circle {
@@ -223,6 +223,23 @@ img { display: block; max-width: 100%; }
 }
 
 .project-card:hover .arrow-circle { background: var(--blue); color: var(--paper); }
+
+.repos { margin-top: clamp(40px, 5vw, 68px); }
+.repo-header, .repo-group li { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.repo-header { margin-bottom: 18px; flex-wrap: wrap; }
+.repo-header h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.04em; font-weight: 600; }
+.repo-header .field { width: min(100%, 290px); }
+.repo-group { border-top: 1px solid var(--line); }
+.repo-group summary { padding: 16px 0; cursor: pointer; font-weight: 650; }
+.repo-group summary::marker { color: var(--muted); font-size: 0.8em; }
+.repo-count { margin-left: 6px; color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+.repo-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 42px; margin: 0 0 20px; padding: 0; list-style: none; }
+.repo-group li { border-top: 1px solid var(--line); font-size: 0.94rem; }
+.repo-group a { padding-block: 12px; text-decoration: none; overflow-wrap: anywhere; }
+.repo-group a:hover { text-decoration: underline; }
+.repo-group a:first-child { color: var(--ink); }
+.demo-link { flex: none; font-size: 0.86rem; font-weight: 600; }
+.demo-link::after { content: " ↗"; }
 
 .trip-main { padding-block: 24px 60px; }
 
@@ -453,6 +470,10 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 880px) {
   .shell { width: calc(100% - 48px); }
+  .project-grid { gap: 12px; }
+  .project-info { padding: 16px; }
+  .project-info .arrow-circle { display: none; }
+  .repo-group ul { grid-template-columns: minmax(0, 1fr); }
   .place-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -461,7 +482,7 @@ img { display: block; max-width: 100%; }
   .site-header { position: static; }
   .header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding-top: 10px; }
   .site-nav { grid-row: 2; grid-column: 1 / -1; justify-content: flex-start; padding-bottom: 7px; }
-  .site-nav a { padding: 6px 10px; }
+  .site-nav a { padding: 6px 7px; }
   .language-select { grid-column: 2; }
   #main, #find-trips { scroll-margin-top: 14px; }
   .home-main, .post-main { padding-top: 32px; }
@@ -469,7 +490,8 @@ img { display: block; max-width: 100%; }
   .project-grid, .place-grid { grid-template-columns: 1fr; }
   .filter-panel { padding: 13px; }
   .filters .search-field { flex-basis: 100%; }
-  .project-info { padding-inline: 17px; }
+  .project-info .arrow-circle { display: grid; }
+  .repo-header .field { width: 100%; }
   .post-list li { align-items: flex-start; }
 }
 
