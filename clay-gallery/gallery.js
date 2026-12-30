@@ -386,6 +386,44 @@ function mountStatic(item){
  main.append(el)
  const stage=el.querySelector('.stage'),visual=el.querySelector('.static-visual'),img=visual.querySelector('img'),strip=el.querySelector('.static-switch')
  const expand=el.querySelector('.expand')
+ let video=null,current=0;const controls=[]
+ if(media.photos.length>1){
+  stage.insertAdjacentHTML('beforeend',button('Previous photo','M15 5l-7 7 7 7','back')+button('Next photo','M9 5l7 7-7 7','next'))
+  const step=delta=>select((current+delta+media.photos.length)%media.photos.length)
+  stage.querySelector('.back').onclick=()=>step(-1)
+  stage.querySelector('.next').onclick=()=>step(1)
+  document.addEventListener('keydown',e=>{
+   if(catalog.open||(!selected&&!stage.classList.contains('large'))||e.altKey||e.ctrlKey||e.metaKey)return
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault()
+    step(e.key==='ArrowRight'?1:-1)
+   }
+  })
+  let wheelTotal=0,lastWheel=0,lastStep=-Infinity
+  stage.addEventListener('wheel',e=>{
+   if(!stage.classList.contains('large')||e.ctrlKey)return
+   e.preventDefault()
+   const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY
+   const newGesture=e.timeStamp-lastWheel>160
+   lastWheel=e.timeStamp
+   if(newGesture)wheelTotal=0
+   else if(e.timeStamp-lastStep<350)return
+   wheelTotal+=e.deltaMode?delta*40:delta
+   if(Math.abs(wheelTotal)>=40){
+    step(Math.sign(wheelTotal))
+    lastStep=e.timeStamp
+    wheelTotal=0
+   }
+  },{passive:false})
+  let startX
+  visual.addEventListener('touchstart',e=>{startX=e.touches.length===1?e.touches[0].clientX:null})
+  visual.addEventListener('touchend',e=>{
+   if(startX==null||!stage.classList.contains('large'))return
+   const distance=startX-e.changedTouches[0].clientX
+   if(Math.abs(distance)>45)step(Math.sign(distance))
+  })
+  if(!selected)expand.addEventListener('click',()=>{if(stage.classList.contains('large'))select(0)})
+ }
  expand.onclick=function(){const open=stage.classList.toggle('large');this.title=t(open?'Close view':'Expand view');this.setAttribute('aria-label',this.title);this.innerHTML=icon(open?'M5 5l14 14M19 5L5 19':'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5')}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('large'))expand.click()})
  if(!selected){
@@ -395,7 +433,6 @@ function mountStatic(item){
   return
  }
  if(media.photos.length===1&&!media.video)return
- let video=null,current=0;const controls=[]
  function select(index){
   current=index;const isVideo=index===media.photos.length
   if(isVideo){
