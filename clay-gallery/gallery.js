@@ -51,7 +51,7 @@ if(!['oldest','newest'].includes(order)){
  order=order==='oldest'?'oldest':'newest'
 }
 const initialOrder=order
-const periods=['2026 before school','2026 after September']
+const periods=['2026, before school','2026, Sept-Dec']
 gallery.sort((a,b)=>periods.indexOf(a.period)-periods.indexOf(b.period)||(a.date||'').localeCompare(b.date||''))
 if(order==='newest')gallery.reverse()
 function applyOrder(){
