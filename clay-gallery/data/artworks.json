@@ -345,7 +345,10 @@
     "type": "photo",
     "media": {
       "photos": [
-        "media/colourful-decoration.jpg"
+        "media/colourful-decoration.jpg",
+        "media/colourful-decoration-2.jpg",
+        "media/colourful-decoration-3.jpg",
+        "media/colourful-decoration-4.jpg"
       ],
       "shape": 0.75
     }
