@@ -15,7 +15,7 @@ const dateFormat=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',yea
 const gallery=records.map(record=>{
  const {en,pl,uk}=record.title
  translations[en]=[pl,uk]
- return {...record,title:en,date:dateFormat.format(new Date(record.date))}
+ return {...record,title:en,recorded:record.date?dateFormat.format(new Date(record.date)):''}
 })
 function t(key){return translations[key]?.[languages.indexOf(lang)-1]??key}
 document.documentElement.lang=lang
@@ -51,7 +51,8 @@ if(!['oldest','newest'].includes(order)){
  order=order==='oldest'?'oldest':'newest'
 }
 const initialOrder=order
-gallery.sort((a,b)=>Date.parse(a.date)-Date.parse(b.date))
+const periods=['2026 before school','2026 after September']
+gallery.sort((a,b)=>periods.indexOf(a.period)-periods.indexOf(b.period)||(a.date||'').localeCompare(b.date||''))
 if(order==='newest')gallery.reverse()
 function applyOrder(){
  if(order===initialOrder)return
@@ -116,7 +117,7 @@ if(!selected)addOrderControl(document.querySelector('.gallery-tools'),false)
 function renderCatalog(){
  const words=normalizeSearch(catalogSearch.value).split(/\s+/).filter(Boolean)
  const matches=catalogItems.filter(item=>{
-  const haystack=normalizeSearch([item.title,item.id,t(item.title),...(translations[item.title]||[]),item.date,t(item.date)].join(' '))
+  const haystack=normalizeSearch([item.title,item.id,t(item.title),...(translations[item.title]||[]),item.period,t(item.period),item.recorded,t(item.recorded),t(item.place)].join(' '))
   return words.every(word=>haystack.includes(word))
  })
  resultCount.textContent=t(words.length?'Artworks found':'All artworks')+': '+matches.length
@@ -125,7 +126,7 @@ function renderCatalog(){
   const empty=document.createElement('p');empty.className='catalog-empty';empty.textContent=t('No artworks found');catalogResults.append(empty);return
  }
  const groups=new Map()
- for(const item of matches){if(!groups.has(item.date))groups.set(item.date,[]);groups.get(item.date).push(item)}
+ for(const item of matches){if(!groups.has(item.period))groups.set(item.period,[]);groups.get(item.period).push(item)}
  for(const [date,items] of groups){
   const section=document.createElement('section');section.className='catalog-group'
   const heading=document.createElement('h3');heading.textContent=t(date);section.append(heading)
@@ -149,6 +150,12 @@ catalogClose.addEventListener('click',()=>catalog.close())
 catalog.addEventListener('click',e=>{if(e.target===catalog){const rect=catalog.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)catalog.close()}})
 catalog.addEventListener('close',()=>{document.body.classList.remove('catalog-open');catalogButton.focus({preventScroll:true});applyOrder()})
 catalogSearch.addEventListener('input',renderCatalog)
+function artworkDetails(item){
+ return `<dl><div><dt>${icon('M4 6h16v15H4zM8 3v5m8-5v5M4 11h16')}Created</dt><dd>${item.period}</dd></div>
+${selected&&item.recorded?`<div><dt>${icon('M4 6h16v15H4zM8 3v5m8-5v5M4 11h16')}Recorded</dt><dd>${item.recorded}</dd></div>`:''}
+<div><dt>${icon('M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0')}Place</dt><dd>${item.place}</dd></div>
+<div><dt>${icon('M4 21V11h16v10M2 21h20M4 15q2 3 4 0 2 3 4 0 2 3 4 0 2 3 4 0M12 11V7m0-3v-2')}Alice’s age</dt><dd>${item.age} years old</dd></div></dl>`
+}
 const PAGE_SIZE=36
 const pages=Math.max(1,Math.ceil(gallery.length/PAGE_SIZE))
 const anchorIndex=gallery.findIndex(item=>item.id===location.hash.slice(1))
@@ -219,9 +226,7 @@ ${button('Next photo','M9 5l7 7-7 7','next')}
 ${button('Expand view','M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5','expand')}
 </div><div class="views film"></div></section>
 <aside><span class="tag">${item.material||"Plasticine"}</span><h2>${item.title}<svg class="line" viewBox="0 0 260 19" preserveAspectRatio="none"><path d="M4 13Q106 -2 256 9M41 15Q129 6 223 13"/></svg></h2>
-<dl><div><dt>${icon('M4 6h16v15H4zM8 3v5m8-5v5M4 11h16')}Recorded</dt><dd>${item.date}</dd></div>
-<div><dt>${icon('M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0')}Place</dt><dd>${item.place}</dd></div>
-<div><dt>${icon('M4 21V11h16v10M2 21h20M4 15q2 3 4 0 2 3 4 0 2 3 4 0 2 3 4 0M12 11V7m0-3v-2')}Alice’s age</dt><dd>${item.age} years old</dd></div></dl>
+${artworkDetails(item)}
 </aside>`
 main.append(el)
 if(!selected){
@@ -377,7 +382,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.con
 function mountStatic(item){
  const media=item.media,el=document.createElement('article')
  el.className='static-card showPhotos arched';el.id=item.id;el.style.setProperty('--shape',media.shape)
- el.innerHTML='<section><div class="stage static-stage"><'+(selected?'div':'a')+' class="static-visual" '+(selected?'tabindex="0"':'data-item="'+item.id+'" aria-label="'+t(item.title)+'"')+'><img alt="'+t(item.title)+'" src="'+media.photos[0]+'" loading="'+(selected?'eager':'lazy')+'"></'+(selected?'div':'a')+'>'+button('Expand view','M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5','expand')+'</div><div class="static-switch"></div></section><aside><span class="tag">'+item.material+'</span><h2>'+item.title+'<svg class="line" viewBox="0 0 260 19" preserveAspectRatio="none"><path d="M4 13Q106 -2 256 9M41 9Q129 6 223 13"/></svg></h2><dl><div><dt>'+icon('M4 6h16v15H4zM8 3v5m8-5v5M4 11h16')+'Recorded</dt><dd>'+item.date+'</dd></div><div><dt>'+icon('M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0')+'Place</dt><dd>'+item.place+'</dd></div><div><dt>'+icon('M4 21V11h16v10M2 21h20M4 15q2 3 4 0 2 3 4 0 2 3 4 0 2 3 4 0M12 11V7m0-3v-2')+'Alice’s age</dt><dd>'+item.age+' years old</dd></div></dl></aside>'
+ el.innerHTML='<section><div class="stage static-stage"><'+(selected?'div':'a')+' class="static-visual" '+(selected?'tabindex="0"':'data-item="'+item.id+'" aria-label="'+t(item.title)+'"')+'><img alt="'+t(item.title)+'" src="'+media.photos[0]+'" loading="'+(selected?'eager':'lazy')+'"></'+(selected?'div':'a')+'>'+button('Expand view','M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5','expand')+'</div><div class="static-switch"></div></section><aside><span class="tag">'+item.material+'</span><h2>'+item.title+'<svg class="line" viewBox="0 0 260 19" preserveAspectRatio="none"><path d="M4 13Q106 -2 256 9M41 9Q129 6 223 13"/></svg></h2>'+artworkDetails(item)+'</aside>'
  main.append(el)
  const stage=el.querySelector('.stage'),visual=el.querySelector('.static-visual'),img=visual.querySelector('img'),strip=el.querySelector('.static-switch')
  const expand=el.querySelector('.expand')
