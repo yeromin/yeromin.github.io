@@ -1883,6 +1883,44 @@
     }
   },
   {
+    "id": "catching-bubbles",
+    "title": {
+      "en": "Catching Bubbles",
+      "pl": "Łapanie baniek",
+      "uk": "Ловлю бульбашки"
+    },
+    "period": "2026 before school",
+    "age": 7,
+    "place": "Kindergarten",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/catching-bubbles.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "school-medal",
+    "title": {
+      "en": "School Medal",
+      "pl": "Szkolny medal",
+      "uk": "Шкільна медаль"
+    },
+    "period": "2026 after September",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/school-medal.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
     "id": "picture-dominoes",
     "title": {
       "en": "Picture Dominoes",
@@ -2130,6 +2168,25 @@
         "media/mix-and-match-monsters-2.jpg"
       ],
       "shape": 1.3333
+    }
+  },
+  {
+    "id": "handwritten-list",
+    "title": {
+      "en": "Handwritten List",
+      "pl": "Odręczna lista",
+      "uk": "Рукописний список"
+    },
+    "period": "2026 after September",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/handwritten-list.jpg"
+      ],
+      "shape": 0.75
     }
   },
   {
@@ -2774,6 +2831,25 @@
     "media": {
       "photos": [
         "media/red-fingertips.jpg"
+      ],
+      "shape": 1.3333
+    }
+  },
+  {
+    "id": "name-and-smile",
+    "title": {
+      "en": "Name and Smile",
+      "pl": "Imię i uśmiech",
+      "uk": "Ім’я й усмішка"
+    },
+    "period": "2026 after September",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/name-and-smile.jpg"
       ],
       "shape": 1.3333
     }
@@ -3631,7 +3707,10 @@
       "photos": [
         "media/paper-passports-1.jpg",
         "media/paper-passports-2.jpg",
-        "media/paper-passports-3.jpg"
+        "media/paper-passports-3.jpg",
+        "media/paper-passports-4.jpg",
+        "media/paper-passports-5.jpg",
+        "media/paper-passports-6.jpg"
       ],
       "shape": 0.75
     }
@@ -3751,6 +3830,25 @@
     }
   },
   {
+    "id": "christmas-words",
+    "title": {
+      "en": "Christmas Words",
+      "pl": "Świąteczne słówka",
+      "uk": "Різдвяні слова"
+    },
+    "period": "2026 after September",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/christmas-words.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
     "id": "toy-train",
     "title": {
       "en": "Toy Train",
@@ -3784,6 +3882,25 @@
     "media": {
       "photos": [
         "media/christmas-stocking.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "checklist",
+    "title": {
+      "en": "Checklist",
+      "pl": "Lista kontrolna",
+      "uk": "Контрольний список"
+    },
+    "period": "2026 after September",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/checklist.jpg"
       ],
       "shape": 0.75
     }
@@ -3862,6 +3979,32 @@
         "media/ukraine-and-poland.jpg"
       ],
       "shape": 1.3333
+    }
+  },
+  {
+    "id": "paper-beak",
+    "title": {
+      "en": "Paper Beak",
+      "pl": "Papierowy dziób",
+      "uk": "Паперовий дзьоб"
+    },
+    "period": "2026 after September",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/paper-beak-1.jpg",
+        "media/paper-beak-2.jpg",
+        "media/paper-beak-3.jpg",
+        "media/paper-beak-4.jpg",
+        "media/paper-beak-5.jpg",
+        "media/paper-beak-6.jpg",
+        "media/paper-beak-7.jpg",
+        "media/paper-beak-8.jpg"
+      ],
+      "shape": 0.75
     }
   },
   {
