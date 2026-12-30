@@ -4025,5 +4025,195 @@
       ],
       "shape": 0.75
     }
+  },
+  {
+    "id": "painted-rainbow",
+    "title": {
+      "en": "Painted Rainbow",
+      "pl": "Malowana tęcza",
+      "uk": "Мальована веселка"
+    },
+    "period": "2026, Sept-Dec",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/painted-rainbow.jpg"
+      ],
+      "shape": 1.3333
+    }
+  },
+  {
+    "id": "flying-leaves",
+    "title": {
+      "en": "Flying Leaves",
+      "pl": "Fruwające liście",
+      "uk": "Листя в польоті"
+    },
+    "period": "2026, Sept-Dec",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/flying-leaves.jpg"
+      ],
+      "shape": 1.3333
+    }
+  },
+  {
+    "id": "ladybird-and-sunflower",
+    "title": {
+      "en": "Ladybird and Sunflower",
+      "pl": "Biedronka i słonecznik",
+      "uk": "Сонечко й соняшник"
+    },
+    "period": "2026, Sept-Dec",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/ladybird-and-sunflower.jpg"
+      ],
+      "shape": 1.3333
+    }
+  },
+  {
+    "id": "houses-on-a-hill",
+    "title": {
+      "en": "Houses on a Hill",
+      "pl": "Domki na wzgórzu",
+      "uk": "Будиночки на пагорбі"
+    },
+    "period": "2026, Sept-Dec",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/houses-on-a-hill.jpg"
+      ],
+      "shape": 1.3333
+    }
+  },
+  {
+    "id": "pink-elephant",
+    "title": {
+      "en": "Pink Elephant",
+      "pl": "Różowy słoń",
+      "uk": "Рожевий слоник"
+    },
+    "period": "2026, Sept-Dec",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/pink-elephant.jpg"
+      ],
+      "shape": 1.3333
+    }
+  },
+  {
+    "id": "birds-above-the-house",
+    "title": {
+      "en": "Birds Above the House",
+      "pl": "Ptaki nad domem",
+      "uk": "Птахи над будинком"
+    },
+    "period": "2026, Sept-Dec",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/birds-above-the-house.jpg"
+      ],
+      "shape": 1.3333
+    }
+  },
+  {
+    "id": "pink-rocket",
+    "title": {
+      "en": "Pink Rocket",
+      "pl": "Różowa rakieta",
+      "uk": "Рожева ракета"
+    },
+    "period": "2026, Sept-Dec",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/pink-rocket.jpg"
+      ],
+      "shape": 0.75
+    }
+  },
+  {
+    "id": "elephant-in-the-garden",
+    "title": {
+      "en": "Elephant in the Garden",
+      "pl": "Słoń w ogrodzie",
+      "uk": "Слон у саду"
+    },
+    "period": "2026, Sept-Dec",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/elephant-in-the-garden.jpg"
+      ],
+      "shape": 1.3333
+    }
+  },
+  {
+    "id": "angels-and-a-star",
+    "title": {
+      "en": "Angels and a Star",
+      "pl": "Anioły i gwiazda",
+      "uk": "Ангели й зірка"
+    },
+    "period": "2026, Sept-Dec",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/angels-and-a-star.jpg"
+      ],
+      "shape": 1.3333
+    }
+  },
+  {
+    "id": "flowers-under-a-rainbow",
+    "title": {
+      "en": "Flowers Under a Rainbow",
+      "pl": "Kwiaty pod tęczą",
+      "uk": "Квіти під веселкою"
+    },
+    "period": "2026, Sept-Dec",
+    "age": 7,
+    "place": "School",
+    "material": "Paper",
+    "type": "photo",
+    "media": {
+      "photos": [
+        "media/flowers-under-a-rainbow.jpg"
+      ],
+      "shape": 1.3333
+    }
   }
 ]
